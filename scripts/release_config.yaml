@@ -1,0 +1,40 @@
+# What goes into the public release database, and what is scrubbed.
+# Allowlist: only these tables are copied. Everything else is reported and left out.
+store: /path/to/measurement/store.db   # or set BENCH_STORE
+out_db: release/gb10_ai_energy.sqlite
+
+tables:
+  experiments: "one row per experiment: provider (engine), model, task, workflow, goal text"
+  runs: "one row per run (one attempt window): counters, durations, tokens, temperatures"
+  goal_execution: "one row per goal: attempts, success, energy of all attempts"
+  goal_attempt: "one row per attempt of a goal"
+  run_energy_parts: "package, cpu, gpu, rest of chip per window (pre, task, post): gross, idle, dynamic"
+  run_boundary_reads: "every counter read at the window boundaries"
+  power_rails: "the 10 rails: name and parent as labelled by the driver"
+  power_rail_samples: "100 ms samples of the 10 rails"
+  gpu_samples: "DCGM samples per run"
+  idle_baselines: "idle measurements taken before runs"
+  idle_baseline_domains: "idle power of each reading in each baseline"
+  energy_domains: "catalogue of every reading: name, meaning, unit"
+  task_categories: "task id to category"
+  llm_interactions: "one row per model call: tokens, timing (text columns removed)"
+  thermal_samples: "temperature samples per run"
+
+# Columns removed from every copied table when their name contains any of these words.
+scrub_name_words: [prompt, response, output_text, completion_text, content, message, answer,
+                   text, path, host, serial, hostname, json, notes, description, error]
+# Columns kept even if they match a scrub word (numeric or harmless identifiers).
+keep_columns: [task_name, model_name, provider, workflow_type, experiment_goal, rail_name,
+               completion_tokens, prompt_tokens, success_criterion, success_assessed_by, name]
+
+# Run flags written into release_run_flags (the leaderboard and the paper use them).
+eras: {clean_from_utc: "2026-11-30 17:15:00", move_at_utc: "2026-12-04 01:02:00"}
+flags:
+  server_down_stored_as_success: [1462, 1463]
+  duplicated_rail_samples: [170, 272, 374, 1503, 1505, 1514, 1678, 1680, 1688, 1689]
+  memory_growth_session: {provider: vllm_local, model_like: "Mistral 7B%", goal_like: "Energy per meter%", before_utc: "2026-12-01 12:00:00"}
+  llamacpp_invalid_before_utc: "2099-01-01 00:00:00"   # set to the start of the valid llama.cpp run
+  tool_path_not_exercised:
+    workflow: agentic
+    tasks: [db_query_analysis, file_analysis_pipeline, multi_source_research, debug_with_file_check,
+            tool_chain_execution, current_info_retrieval, multi_query_synthesis]
