@@ -1,3 +1,5 @@
+<p align="center"><img src="site/assets/logo.svg" width="120" alt="GB10Bench logo"></p>
+
 # GB10Bench: the energy of AI goals on NVIDIA GB10
 
 **Leaderboard:** https://gb10energybench-collab.github.io/gb10-ai-energy-bench/
