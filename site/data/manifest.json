@@ -1,0 +1,72 @@
+{
+ "release": "v1.0",
+ "built_utc": "2026-12-07 00:28 UTC",
+ "inputs_sha256": "c0319390a9b1bb84728d956a60677bef94481a321de61cb57fcd7876405720ce",
+ "files": [
+  {
+   "path": "data/details.json",
+   "bytes": 1759423,
+   "sha256": "ebc3c3fb82fc84897e1b79572e1743d6504e17d0fa92e5c4cbf4718824b8eb22"
+  },
+  {
+   "path": "data/goals.json",
+   "bytes": 323594,
+   "sha256": "f69390d91583de6f6ea7ee6c451b76c05dfa28edb314381bce4814e15c8a6d41"
+  },
+  {
+   "path": "data/lessons.json",
+   "bytes": 46749,
+   "sha256": "d44607c8721d726c248f91bee821eab9df92214611216645e2a0e84645042007"
+  },
+  {
+   "path": "data/paper_values.json",
+   "bytes": 6014,
+   "sha256": "ac1f238aaf8c59cc2f60f73d8ea2fd23729ac3be1ee0ec4bcf1104352a0298d1"
+  },
+  {
+   "path": "data/tables/attempts.csv",
+   "bytes": 203819,
+   "sha256": "ea1a79ad4e6c19a5037870f30bb1078c1ac89f1e4ca313e28a6617012e112cb8"
+  },
+  {
+   "path": "data/tables/checks.csv",
+   "bytes": 185433,
+   "sha256": "96151a6eb6ffedca36f3db2b55a8752e28e3defac5ddb8c478662f91941b68c0"
+  },
+  {
+   "path": "data/tables/goals.csv",
+   "bytes": 261532,
+   "sha256": "2f97078fd883abadce4ac5dc7db76464dc2986c6176491afca0a3b5de8fb5e2b"
+  },
+  {
+   "path": "data/tables/phases.csv",
+   "bytes": 272501,
+   "sha256": "bc85ec373427c6d2c3aab16a994d9202fef97f894e8fadbd618fcb1fa2b9481d"
+  },
+  {
+   "path": "data/tables/rails.csv",
+   "bytes": 592768,
+   "sha256": "8fdaab2d6c9ac6d38c249b7d661d351e98ed1d47e156e0238cf27caabe9ee65c"
+  },
+  {
+   "path": "data/tables/trust.csv",
+   "bytes": 65194,
+   "sha256": "014aaa631b852db0e6f69ff10507ae3c21b62a18c457e37fba72f394a7ecb429"
+  },
+  {
+   "path": "data/trace_1645.json",
+   "bytes": 49119,
+   "sha256": "85bc8433e604b6d9f1560c8c9e7802a320cd579176dd9d8cd540b244f919453c"
+  },
+  {
+   "path": "data/trace_882.json",
+   "bytes": 47480,
+   "sha256": "d07adce723583d9d137a54809bd764fc3445f663e8dd7e4a56ccf76036b2ba9b"
+  },
+  {
+   "path": "data/trust.json",
+   "bytes": 73857,
+   "sha256": "b45463c1a809a78cd8725484c46c5630e6d36ee89a307217aee71366f001eb86"
+  }
+ ]
+}

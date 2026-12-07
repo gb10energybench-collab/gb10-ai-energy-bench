@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GB10Bench: the energy of AI goals on NVIDIA GB10</title>
+<meta name="description" content="Open benchmark of the energy of AI goals on one NVIDIA GB10: fifteen readings per attempt, energy per submitted, completed and successful goal, for models, precisions, engines and workflows.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{if(localStorage.theme==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+</head>
+<body>
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="clouds" aria-hidden="true"></div>
+<header>
+  <a class="brand" href="#home"><img src="assets/logo.svg" alt=""><span>GB10Bench<small>Energy of AI goals · NVIDIA GB10</small></span></a>
+  <nav aria-label="Main">
+    <a href="#home">Home</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#compare">Compare</a>
+    <a href="#tasks">Tasks</a>
+    <a href="#agents">Agents</a>
+    <a href="#goals">Goals</a>
+    <a href="#trace">Trace</a>
+    <a href="#readings">Readings</a>
+    <a href="#trust">Trust</a>
+    <a href="#verify">Verify</a>
+    <a href="#learn">Learn SQL</a>
+    <a href="#guide">Guide</a>
+    <a href="#data">Data</a>
+  </nav>
+  <button id="theme" class="iconbtn" aria-label="Switch between space and sky theme">☾ Space</button>
+</header>
+<main id="main" tabindex="-1">
+  <div id="view"><p class="status">Loading the benchmark…</p></div>
+</main>
+<footer>
+  <div><b>GB10Bench</b> · release <span id="ver">v1.0</span> · one Acer Veriton GN100 (NVIDIA GB10) · gross task window energy · board means the internal DC input reading.</div>
+  <div>Every number on this site is computed in your browser from the released files. <a href="#verify">Verify them</a>. Data licence CC BY 4.0, code licence MIT.</div>
+</footer>
+<script type="module" src="assets/js/space.js"></script>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
