@@ -184,7 +184,7 @@ async function agents() {
 
 // ---------- Goals
 function goalTable(gs) {
-  return table(['Goal', 'Configuration', 'Workflow', 'Task', 'Experiment', 'Outcome', 'Chip J', 'Board J', 's', 'Notes'], gs.slice(0, 400).map(g => [{ h: `<a href="#goal/${g.id}">${g.id}</a>`, v: g.id }, { h: esc(cfgName(g)), v: cfgName(g), left: true }, wfLabel(g.workflow), { h: esc(g.task), v: g.task, left: true }, esc(g.experiment), outcome(g), { h: fmt(g.chip), v: g.chip }, { h: fmt(g.board), v: g.board }, { h: fmt(g.seconds, 1), v: g.seconds }, flags(g)])) + (gs.length > 400 ? `<p class="status">Showing 400 of ${gs.length}. Narrow the search to see the rest.</p>` : '');
+  return table(['Goal', 'Configuration', 'Workflow', 'Task', 'Experiment', 'Outcome', 'Chip J', 'Board J', 's', 'Notes', 'Report'], gs.slice(0, 400).map(g => [{ h: `<a href="#goal/${g.id}">${g.id}</a>`, v: g.id }, { h: esc(cfgName(g)), v: cfgName(g), left: true }, wfLabel(g.workflow), { h: esc(g.task), v: g.task, left: true }, esc(g.experiment), outcome(g), { h: fmt(g.chip), v: g.chip }, { h: fmt(g.board), v: g.board }, { h: fmt(g.seconds, 1), v: g.seconds }, flags(g), { h: `<a href="reports/goal_${g.id}.html" target="_blank" rel="noopener">open</a>`, v: g.id }])) + (gs.length > 400 ? `<p class="status">Showing 400 of ${gs.length}. Narrow the search to see the rest.</p>` : '');
 }
 function goals() {
   view().innerHTML = head('Goals', 'Explore every goal', 'All 1,689 goals in the release, including excluded ones with their reason, the timeout experiment, the pilot and the rerun. Open a goal to see its attempts, readings, checks and phases.') +
