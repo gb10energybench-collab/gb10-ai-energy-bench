@@ -1,4 +1,15 @@
-<p align="center"><img src="site/assets/logo.svg" width="120" alt="GB10Bench logo"></p>
+<p align="center">
+  <img src="site/assets/logo.svg" width="150" alt="GB10Bench logo">
+</p>
+<p align="center"><b>What does a correct AI answer cost in energy?</b><br>
+Fifteen readings per attempt · energy per submitted, completed and successful goal · one NVIDIA GB10</p>
+<p align="center">
+  <a href="https://gb10energybench-collab.github.io/gb10-ai-energy-bench/"><img alt="Leaderboard" src="https://img.shields.io/badge/leaderboard-live-7cf3ff"></a>
+  <a href="https://gb10energybench-collab.github.io/gb10-ai-energy-bench/#verify"><img alt="Verify" src="https://img.shields.io/badge/verify-in%20your%20browser-5ee6a8"></a>
+  <a href="TUTORIAL.md"><img alt="SQL lessons" src="https://img.shields.io/badge/SQL%20lessons-50-b48cff"></a>
+  <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-blue"></a>
+  <a href="LICENSE-DATA"><img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/data-CC%20BY%204.0-orange"></a>
+</p>
 
 # GB10Bench: the energy of AI goals on NVIDIA GB10
 
