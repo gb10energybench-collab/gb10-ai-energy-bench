@@ -200,7 +200,7 @@ async function goal(id) {
   const g = S.byId.get(+id);
   if (!g) { view().innerHTML = head('Goal', 'Not found', 'No goal with that id in this release.'); return; }
   view().innerHTML = head('Goal ' + g.id, esc(g.task), `${esc(g.model)} · ${esc(g.engine)} · ${wfLabel(g.workflow)} · ${esc(g.experiment)} ${flags(g)}`) +
-    cards([['Outcome', outcome(g)], ['Chip energy, all attempts', fmt(g.chip) + ' J'], ['Board energy', fmt(g.board) + ' J'], ['GPU / DCGM', fmt(g.gpu) + ' / ' + fmt(g.dcgm) + ' J'], ['CPU', fmt(g.cpu) + ' J'], ['Task time', fmt(g.seconds, 1) + ' s'], ['Output tokens', fmt(g.tokens)]]) + '<div id="det"><p class="status">Loading attempts…</p></div>';
+    cards([['Outcome', outcome(g)], ['Chip energy, all attempts', fmt(g.chip) + ' J'], ['Board energy', fmt(g.board) + ' J'], ['GPU / DCGM', fmt(g.gpu) + ' / ' + fmt(g.dcgm) + ' J'], ['CPU', fmt(g.cpu) + ' J'], ['Task time', fmt(g.seconds, 1) + ' s'], ['Output tokens', fmt(g.tokens)]]) + `<div class="note"><a href="reports/goal_${g.id}.html" target="_blank" rel="noopener"><b>Full GoalMeter report for goal ${g.id} →</b></a> every model call, idle and dynamic energy of each meter, the agent's CPU energy by phase, memory traffic, temperature, and the 27 laws checked on this goal.</div>` + '<div id="det"><p class="status">Loading attempts…</p></div>';
   await loadDetails();
   const aa = attemptsOf(g.id);
   if (!aa) { $('det').innerHTML = '<p>No attempt details for this goal.</p>'; return; }
