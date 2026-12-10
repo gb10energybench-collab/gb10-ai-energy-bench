@@ -1,0 +1,713 @@
+{
+ "workflows": {
+  "linear": "single call: the task prompt is sent to the model once; its answer is scored",
+  "agentic": "agent: the model plans, may call the task's tools, and writes a final answer (planning, execution, synthesis)"
+ },
+ "generation": {},
+ "model_settings_file": {
+  "_defaults": {
+   "temperature": 0.7,
+   "modes": [
+    "linear",
+    "agentic"
+   ],
+   "tasks": [
+    "text-generation"
+   ],
+   "available": true,
+   "tools_supported": false
+  },
+  "_legacy_map": {
+   "cloud": {
+    "linear": {
+     "provider": "nvidia_nim",
+     "model_id": "meta/llama-3.3-70b-instruct",
+     "tools_supported": false
+    },
+    "agentic": {
+     "provider": "nvidia_nim",
+     "model_id": "meta/llama-3.3-70b-instruct",
+     "tools_supported": true
+    }
+   },
+   "vllm": {
+    "linear": {
+     "provider": "vllm_local",
+     "model_id": "Mistral-7B-Instruct-v0.3",
+     "tools_supported": false
+    },
+    "agentic": {
+     "provider": "vllm_local",
+     "model_id": "Mistral-7B-Instruct-v0.3",
+     "tools_supported": true
+    }
+   },
+   "local": {
+    "linear": {
+     "provider": "llama_cpp",
+     "model_id": "tinyllama-1b-gguf",
+     "tools_supported": false
+    },
+    "agentic": {
+     "provider": "llama_cpp",
+     "model_id": "tinyllama-1b-gguf",
+     "tools_supported": true
+    }
+   }
+  },
+  "providers": {
+   "ollama_local": {
+    "is_local": true,
+    "access_method": "api_http",
+    "network_type": "loopback",
+    "captures_network_io": true,
+    "energy_side": "full",
+    "openai_compat": true,
+    "cost_class": "free",
+    "priority": 1,
+    "rate_limit_tpm": null,
+    "defaults": {},
+    "models": [
+     {
+      "id": "tinyllama-1b",
+      "name": "TinyLlama 1B"
+     }
+    ],
+    "execution_site": "host",
+    "transport": "loopback_http",
+    "remote_energy_available": false
+   },
+   "vllm_local": {
+    "is_local": true,
+    "access_method": "api_http",
+    "network_type": "loopback",
+    "captures_network_io": true,
+    "energy_side": "full",
+    "openai_compat": true,
+    "cost_class": "free",
+    "priority": 1,
+    "rate_limit_tpm": null,
+    "defaults": {},
+    "models": [
+     {
+      "id": "Mistral-7B-Instruct-v0.3",
+      "name": "Mistral 7B Instruct (vLLM GPU)"
+     },
+     {
+      "id": "Qwen3-32B-AWQ",
+      "name": "Qwen3 32B AWQ (vLLM GPU)"
+     },
+     {
+      "id": "Qwen3-30B-A3B",
+      "name": "Qwen3 30B A3B MoE (vLLM GPU)"
+     },
+     {
+      "id": "sarvam-m",
+      "name": "Sarvam M (vLLM GPU)"
+     },
+     {
+      "id": "Qwen2.5-Coder-32B-Instruct",
+      "name": "Qwen2.5 Coder 32B (vLLM GPU)"
+     },
+     {
+      "id": "Qwen3-4B-Instruct-2507",
+      "name": "Qwen3 4B Instruct 2507 bf16 (vLLM GPU, RAF pilot candidate)"
+     },
+     {
+      "id": "Qwen3-4B-Instruct-2507-FP8",
+      "name": "Qwen3 4B Instruct 2507 FP8 (vLLM GPU, quantization pair)"
+     },
+     {
+      "id": "Qwen3-30B-A3B-Instruct-2507-FP8",
+      "name": "Qwen3 30B A3B Instruct 2507 FP8 (vLLM GPU)"
+     },
+     {
+      "id": "Mistral-Small-3.2-24B-Instruct-2506",
+      "name": "Mistral Small 3.2 24B Instruct 2506 (vLLM GPU)"
+     },
+     {
+      "id": "gpt-oss-20b",
+      "name": "gpt-oss 20B MXFP4 (vLLM GPU)"
+     },
+     {
+      "id": "Llama-3.1-8B-Instruct",
+      "name": "Llama 3.1 8B Instruct bf16 (vLLM GPU)"
+     },
+     {
+      "id": "granite-3.3-8b-instruct",
+      "name": "IBM Granite 3.3 8B Instruct bf16 (vLLM GPU)"
+     }
+    ],
+    "serving_engine": {
+     "type": "vllm",
+     "serve_args": [
+      "start",
+      "--background",
+      "-p",
+      "{port}",
+      "{model}"
+     ]
+    },
+    "execution_site": "host",
+    "transport": "loopback_http",
+    "remote_energy_available": false
+   },
+   "sglang_local": {
+    "is_local": true,
+    "access_method": "api_http",
+    "network_type": "loopback",
+    "captures_network_io": true,
+    "energy_side": "full",
+    "openai_compat": true,
+    "cost_class": "free",
+    "priority": 2,
+    "rate_limit_tpm": null,
+    "defaults": {},
+    "models": [
+     {
+      "id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "name": "Mistral 7B Instruct (SGLang GPU)"
+     }
+    ],
+    "serving_engine": {
+     "type": "sglang",
+     "serve_args": [
+      "{model}",
+      "{port}"
+     ]
+    },
+    "execution_site": "host",
+    "transport": "loopback_http",
+    "remote_energy_available": false
+   },
+   "llama_server_local": {
+    "is_local": true,
+    "access_method": "api_http",
+    "network_type": "loopback",
+    "captures_network_io": true,
+    "energy_side": "full",
+    "openai_compat": true,
+    "cost_class": "free",
+    "priority": 2,
+    "rate_limit_tpm": null,
+    "cache_reset": {
+     "method": "POST",
+     "path": "/slots/0?action=erase"
+    },
+    "defaults": {},
+    "models": [
+     {
+      "id": "Qwen3-4B-Instruct-2507",
+      "name": "Qwen3 4B Instruct 2507 F16 (llama.cpp)"
+     },
+     {
+      "id": "mistral-7b-instruct-v0.3-q8_0",
+      "name": "Mistral 7B Instruct v0.3 Q8_0 (llama-server)"
+     }
+    ],
+    "execution_site": "host",
+    "transport": "loopback_http",
+    "remote_energy_available": false
+   },
+   "vllm_remote": {
+    "is_local": false,
+    "access_method": "api_http",
+    "network_type": "lan",
+    "captures_network_io": true,
+    "energy_side": "client_only",
+    "openai_compat": true,
+    "cost_class": "free",
+    "priority": 2,
+    "rate_limit_tpm": null,
+    "execution_site": "lan_server",
+    "transport": "lan_http",
+    "remote_energy_available": true,
+    "models": [
+     {
+      "id": "Mistral-7B-Instruct-v0.3",
+      "name": "Mistral 7B (GN100 vLLM remote)"
+     },
+     {
+      "id": "Qwen3-32B-AWQ",
+      "name": "Qwen3 32B AWQ (GN100 vLLM remote)"
+     }
+    ]
+   },
+   "sglang_remote": {
+    "is_local": false,
+    "access_method": "api_http",
+    "network_type": "lan",
+    "captures_network_io": true,
+    "energy_side": "client_only",
+    "openai_compat": true,
+    "cost_class": "free",
+    "priority": 2,
+    "rate_limit_tpm": null,
+    "execution_site": "lan_server",
+    "transport": "lan_http",
+    "remote_energy_available": true,
+    "models": [
+     {
+      "id": "Mistral-7B-Instruct-v0.3",
+      "name": "Mistral 7B (GN100 SGLang)"
+     }
+    ]
+   },
+   "llamacpp_remote": {
+    "is_local": false,
+    "access_method": "api_http",
+    "network_type": "lan",
+    "captures_network_io": true,
+    "energy_side": "client_only",
+    "openai_compat": true,
+    "cost_class": "free",
+    "priority": 2,
+    "rate_limit_tpm": null,
+    "execution_site": "lan_server",
+    "transport": "lan_http",
+    "remote_energy_available": true,
+    "models": [
+     {
+      "id": "tinyllama",
+      "name": "TinyLlama (GN100 llama-cpp-python)"
+     },
+     {
+      "id": "qwen3-4b-instruct-2507-q8_0",
+      "name": "Qwen3 4B Instruct 2507 Q8_0 (llama-server)",
+      "gguf_path": "(internal value removed)"
+     },
+     {
+      "id": "qwen3-4b-instruct-2507-q4_k_m",
+      "name": "Qwen3 4B Instruct 2507 Q4_K_M (llama-server)",
+      "gguf_path": "(internal value removed)"
+     },
+     {
+      "id": "mistral-7b-instruct-v0.3-q8_0",
+      "name": "Mistral 7B Instruct v0.3 Q8_0 (llama-server)",
+      "gguf_path": "(internal value removed)"
+     }
+    ]
+   },
+   "ollama_remote": {
+    "is_local": false,
+    "access_method": "api_http",
+    "network_type": "internet",
+    "captures_network_io": true,
+    "energy_side": "client_only",
+    "openai_compat": true,
+    "cost_class": "free",
+    "priority": 2,
+    "rate_limit_tpm": null,
+    "execution_site": "remote_vm",
+    "transport": "remote_http",
+    "remote_energy_available": false,
+    "models": [
+     {
+      "id": "phi4:latest",
+      "name": "Phi4 14B"
+     },
+     {
+      "id": "qwen2.5-coder:14b",
+      "name": "Qwen2.5 Coder 14B"
+     },
+     {
+      "id": "deepseek-r1:14b",
+      "name": "DeepSeek R1 14B"
+     },
+     {
+      "id": "llama3.2:3b",
+      "name": "Llama 3.2 3B"
+     },
+     {
+      "id": "mistral:7b",
+      "name": "Mistral 7B"
+     },
+     {
+      "id": "codellama:7b",
+      "name": "Code Llama 7B"
+     },
+     {
+      "id": "mashriram/sarvam-m-tools:latest",
+      "name": "Sarvam M Tools Indic",
+      "tools_supported": true
+     }
+    ]
+   },
+   "groq": {
+    "is_local": false,
+    "access_method": "api_http",
+    "network_type": "internet",
+    "captures_network_io": true,
+    "energy_side": "client_only",
+    "openai_compat": true,
+    "cost_class": "free",
+    "priority": 3,
+    "rate_limit_tpm": 6000,
+    "execution_site": "vendor_api",
+    "transport": "remote_http",
+    "remote_energy_available": false,
+    "models": [
+     {
+      "id": "llama-3.3-70b-versatile",
+      "name": "Llama 3.3 70B",
+      "tools_supported": true
+     },
+     {
+      "id": "llama-3.1-8b-instant",
+      "name": "Llama 3.1 8B Instant",
+      "tools_supported": true
+     },
+     {
+      "id": "mixtral-8x7b-32768",
+      "name": "Mixtral 8x7B",
+      "tools_supported": true
+     },
+     {
+      "id": "gemma2-9b-it",
+      "name": "Gemma2 9B"
+     }
+    ]
+   },
+   "openai": {
+    "is_local": false,
+    "access_method": "api_http",
+    "network_type": "internet",
+    "captures_network_io": true,
+    "energy_side": "client_only",
+    "openai_compat": true,
+    "cost_class": "paid",
+    "priority": 4,
+    "rate_limit_tpm": null,
+    "execution_site": "vendor_api",
+    "transport": "remote_http",
+    "remote_energy_available": false,
+    "models": [
+     {
+      "id": "gpt-4o",
+      "name": "GPT-4o",
+      "tools_supported": true
+     },
+     {
+      "id": "gpt-4o-mini",
+      "name": "GPT-4o Mini",
+      "tools_supported": true
+     }
+    ]
+   },
+   "anthropic": {
+    "is_local": false,
+    "access_method": "api_http",
+    "network_type": "internet",
+    "captures_network_io": true,
+    "energy_side": "client_only",
+    "openai_compat": false,
+    "cost_class": "paid",
+    "priority": 5,
+    "rate_limit_tpm": null,
+    "execution_site": "vendor_api",
+    "transport": "remote_http",
+    "remote_energy_available": false,
+    "models": [
+     {
+      "id": "claude-sonnet-4-5",
+      "name": "Claude Sonnet",
+      "tools_supported": true
+     }
+    ]
+   },
+   "gemini": {
+    "is_local": false,
+    "access_method": "api_http",
+    "network_type": "internet",
+    "captures_network_io": true,
+    "energy_side": "client_only",
+    "openai_compat": false,
+    "cost_class": "metered",
+    "priority": 6,
+    "rate_limit_tpm": null,
+    "execution_site": "vendor_api",
+    "transport": "remote_http",
+    "remote_energy_available": false,
+    "models": [
+     {
+      "id": "gemini-2.0-flash",
+      "name": "Gemini 2.0 Flash",
+      "tools_supported": true
+     },
+     {
+      "id": "gemini-1.5-pro",
+      "name": "Gemini 1.5 Pro",
+      "tools_supported": true
+     }
+    ]
+   },
+   "deepseek_cloud": {
+    "is_local": false,
+    "access_method": "api_http",
+    "network_type": "internet",
+    "captures_network_io": true,
+    "energy_side": "client_only",
+    "openai_compat": true,
+    "cost_class": "metered",
+    "priority": 7,
+    "rate_limit_tpm": null,
+    "execution_site": "vendor_api",
+    "transport": "remote_http",
+    "remote_energy_available": false,
+    "models": [
+     {
+      "id": "deepseek-chat",
+      "name": "DeepSeek Chat",
+      "tools_supported": true
+     }
+    ]
+   },
+   "llama_cpp": {
+    "is_local": true,
+    "access_method": "direct_file",
+    "network_type": "none",
+    "captures_network_io": false,
+    "energy_side": "full",
+    "openai_compat": false,
+    "cost_class": "free",
+    "priority": 1,
+    "rate_limit_tpm": null,
+    "defaults": {
+     "modes": [
+      "linear",
+      "agentic"
+     ]
+    },
+    "execution_site": "host",
+    "transport": "inprocess",
+    "remote_energy_available": false,
+    "models": [
+     {
+      "id": "tinyllama-1b-gguf",
+      "name": "TinyLlama 1B GGUF",
+      "file_params": {
+       "model_path": "{models_dir}/tinyllama.gguf",
+       "n_ctx": 2048
+      }
+     },
+     {
+      "id": "phi-2-gguf",
+      "name": "Phi-2 GGUF",
+      "file_params": {
+       "model_path": "{models_dir}/phi-2.gguf"
+      }
+     },
+     {
+      "id": "llama-3.2-3b-gguf",
+      "name": "Llama 3.2 3B GGUF",
+      "file_params": {
+       "model_path": "{models_dir}/llama-3.2-3b.gguf"
+      }
+     }
+    ]
+   },
+   "nvidia_nim": {
+    "is_local": false,
+    "access_method": "api_http",
+    "network_type": "internet",
+    "captures_network_io": true,
+    "energy_side": "client_only",
+    "execution_site": "vendor_api",
+    "transport": "remote_http",
+    "remote_energy_available": false,
+    "openai_compat": true,
+    "cost_class": "metered",
+    "priority": 9,
+    "rate_limit_tpm": null,
+    "models": [
+     {
+      "id": "meta/llama-3.3-70b-instruct",
+      "name": "Llama 3.3 70B",
+      "tools_supported": true
+     },
+     {
+      "id": "meta/llama-3.1-8b-instruct",
+      "name": "Llama 3.1 8B",
+      "tools_supported": true
+     },
+     {
+      "id": "moonshotai/kimi-k2.6",
+      "name": "Kimi K2.6 Reasoning",
+      "tools_supported": true
+     },
+     {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "name": "Nemotron Ultra 550B",
+      "tools_supported": false
+     },
+     {
+      "id": "nvidia/llama-3.3-nemotron-super-49b-v1",
+      "name": "Nemotron Super 49B",
+      "tools_supported": true
+     },
+     {
+      "id": "meta/llama-3.2-3b-instruct",
+      "name": "Llama 3.2 3B",
+      "tools_supported": false
+     },
+     {
+      "id": "google/gemma-3-12b-it",
+      "name": "Gemma 3 12B",
+      "tools_supported": true
+     },
+     {
+      "id": "mistralai/mistral-7b-instruct-v0.3",
+      "name": "Mistral 7B",
+      "tools_supported": false
+     }
+    ]
+   },
+   "kokoro": {
+    "is_local": true,
+    "access_method": "local_process",
+    "network_type": "none",
+    "captures_network_io": false,
+    "energy_side": "full",
+    "openai_compat": false,
+    "env_path": "/opt/ai-stack/envs/kokoro-env",
+    "cost_class": "free",
+    "priority": 1,
+    "rate_limit_tpm": null,
+    "defaults": {
+     "tasks": [
+      "text-to-speech"
+     ],
+     "modes": [
+      "linear"
+     ]
+    },
+    "models": [
+     {
+      "id": "kokoro-82m",
+      "name": "Kokoro TTS English",
+      "media_params": {
+       "voice": "af_heart",
+       "sample_rate": 24000
+      }
+     }
+    ]
+   },
+   "indic_parler": {
+    "is_local": true,
+    "access_method": "local_process",
+    "network_type": "none",
+    "captures_network_io": false,
+    "energy_side": "full",
+    "openai_compat": false,
+    "env_path": "/opt/ai-stack/envs/indic-tts-env",
+    "cost_class": "free",
+    "priority": 1,
+    "rate_limit_tpm": null,
+    "defaults": {
+     "tasks": [
+      "text-to-speech"
+     ],
+     "modes": [
+      "linear"
+     ]
+    },
+    "models": [
+     {
+      "id": "indic-parler-tts",
+      "name": "Indic Parler TTS",
+      "media_params": {
+       "sample_rate": 24000,
+       "languages": [
+        "hi",
+        "ta",
+        "te",
+        "bn",
+        "mr",
+        "gu",
+        "kn",
+        "ml",
+        "pa",
+        "or",
+        "as",
+        "ur",
+        "si"
+       ]
+      }
+     }
+    ]
+   },
+   "indic_f5": {
+    "is_local": true,
+    "access_method": "local_process",
+    "network_type": "none",
+    "captures_network_io": false,
+    "energy_side": "full",
+    "openai_compat": false,
+    "env_path": "/opt/ai-stack/envs/indicf5-env",
+    "cost_class": "free",
+    "priority": 1,
+    "rate_limit_tpm": null,
+    "defaults": {
+     "tasks": [
+      "voice-cloning"
+     ],
+     "modes": [
+      "linear"
+     ]
+    },
+    "models": [
+     {
+      "id": "indicf5",
+      "name": "IndicF5 Voice Clone"
+     }
+    ]
+   },
+   "faster_whisper": {
+    "is_local": true,
+    "access_method": "local_process",
+    "network_type": "none",
+    "captures_network_io": false,
+    "energy_side": "full",
+    "openai_compat": false,
+    "env_path": "/opt/ai-stack/envs/whisper-env",
+    "cost_class": "free",
+    "priority": 1,
+    "rate_limit_tpm": null,
+    "defaults": {
+     "tasks": [
+      "speech-to-text"
+     ],
+     "modes": [
+      "linear"
+     ]
+    },
+    "models": [
+     {
+      "id": "faster-whisper-small",
+      "name": "Faster Whisper Small",
+      "runtime_params": {
+       "model_size": "small",
+       "compute_type": "int8",
+       "beam_size": 5
+      }
+     },
+     {
+      "id": "faster-whisper-base",
+      "name": "Faster Whisper Base",
+      "runtime_params": {
+       "model_size": "base",
+       "compute_type": "int8",
+       "beam_size": 5
+      }
+     }
+    ]
+   }
+  }
+ },
+ "to_confirm": [
+  "agent step limit",
+  "attempt limit and retry rule",
+  "per-attempt timeout",
+  "engine versions and launch flags"
+ ]
+}

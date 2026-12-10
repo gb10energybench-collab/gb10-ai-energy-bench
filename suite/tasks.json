@@ -1,0 +1,1414 @@
+[
+ {
+  "id": "bfcl_multi_turn_base_1",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 1",
+  "level": 3,
+  "tool_calls": 6,
+  "framework": "bfcl_react",
+  "prompt": "I am alex. Check if the current directory is under my name and list all the visible and hidden contents in the current directory now, please.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_107",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 107",
+  "level": 3,
+  "tool_calls": 5,
+  "framework": "bfcl_react",
+  "prompt": "Before purchasing shares in Zeta Corp, I am curious about their recent stock performance. Could you provide their stock symbol and detail their market activity?\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_109",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 109",
+  "level": 3,
+  "tool_calls": 7,
+  "framework": "bfcl_react",
+  "prompt": "I heard that the technology sector is booming these days. Get me a list of potential tech stocks I could invest in.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_110",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 110",
+  "level": 3,
+  "tool_calls": 8,
+  "framework": "bfcl_react",
+  "prompt": "I'm currently exploring the StockView platform and wish to take a peek at the assortment in my stock watchlist. I'd appreciate it if you could display the stocks I'm monitoring right now.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_111",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 111",
+  "level": 3,
+  "tool_calls": 4,
+  "framework": "bfcl_react",
+  "prompt": "I want to keep track of Zeta Corp's stock activities, so it would be helpful to have its stock added to my watchlist.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_115",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 115",
+  "level": 3,
+  "tool_calls": 3,
+  "framework": "bfcl_react",
+  "prompt": "I require a comprehensive analysis of the stock with Amazon, as it will inform my subsequent decision-making.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_116",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 116",
+  "level": 3,
+  "tool_calls": 6,
+  "framework": "bfcl_react",
+  "prompt": "Could you peruse my stock watchlist and share what's on my radar right now, please?\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_117",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 117",
+  "level": 3,
+  "tool_calls": 6,
+  "framework": "bfcl_react",
+  "prompt": "I'd like some assistance today with my investment portfolio. If Zeta Corp is part of my watchlist, please remove it for me. The market trends for their extractions are concerning me recently.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_120",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 120",
+  "level": 3,
+  "tool_calls": 4,
+  "framework": "bfcl_react",
+  "prompt": "After confirming the market's operational status, proceed to purchase 100 Apple shares at the prevailing market price.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_122",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 122",
+  "level": 3,
+  "tool_calls": 4,
+  "framework": "bfcl_react",
+  "prompt": "I noticed some promising trends and want to proceed with a 'Buy' order for 100 shares of AAPL at a price of $150 each. Let's ensure the order is placed correctly.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_123",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 123",
+  "level": 3,
+  "tool_calls": 6,
+  "framework": "bfcl_react",
+  "prompt": "I'm reviewing my account, and I'd like you to confirm the current balance and provide the account details. Subsequently, initiate a purchase order for 150 shares of TSLA at the prevailing market price leveraging my account balance.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_124",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 124",
+  "level": 3,
+  "tool_calls": 4,
+  "framework": "bfcl_react",
+  "prompt": "Today feels like the right day to make a strategic move since the market is showing signs of life. I'm on the lookout for a stock I recently caught wind of. Would you mind arranging for me to acquire a hefty slice—say, 100 shares of the company with symbol AAPL at the prevailing market price? This could really spice up my current portfolio.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_126",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 126",
+  "level": 3,
+  "tool_calls": 5,
+  "framework": "bfcl_react",
+  "prompt": "Oh man, I've just logged into my trading account and I'm super keen to take a look at the stocks I'm keeping an eye on. Could I get you to pull up the latest stock symbols from my watchlist?\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_128",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 128",
+  "level": 3,
+  "tool_calls": 6,
+  "framework": "bfcl_react",
+  "prompt": "Could you ascertain the current time? It seems vital for aligning my stock market ventures seamlessly. Additionally, could you do me the favor of identifying which stocks in the Technology sector are currently offered?\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_136",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 136",
+  "level": 3,
+  "tool_calls": 5,
+  "framework": "bfcl_react",
+  "prompt": "Give me an update on where Zeta Corp's stock stands right now and proceed with purchasing 50 shares at the ongoing rate.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_142",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 142",
+  "level": 3,
+  "tool_calls": 5,
+  "framework": "bfcl_react",
+  "prompt": "Let's get Zeta Corp on my watchlist, alright? I'd like to keep an eye on them.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_146",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 146",
+  "level": 3,
+  "tool_calls": 5,
+  "framework": "bfcl_react",
+  "prompt": "Hey there! Could you help me by identifying the stocks currently present on my watchlist?\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_156",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 156",
+  "level": 3,
+  "tool_calls": 7,
+  "framework": "bfcl_react",
+  "prompt": "I'm planning to fly from San Francisco to Los Angeles on October 15, 2026. Could you assist in securing a first-class seat using my travel card with id 'travel_card_12345'? Everything you need—access token (abc123xyz456), traveler details—are at the ready. Just make sure that I can afford it because I only have 6000 dollars to spend for this flight.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_165",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 165",
+  "level": 3,
+  "tool_calls": 6,
+  "framework": "bfcl_react",
+  "prompt": "Check the verification of Eleanor Smith's personal details, including her date of birth, March 15, 1985, and her passport number US123456789.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_183",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 183",
+  "level": 3,
+  "tool_calls": 8,
+  "framework": "bfcl_react",
+  "prompt": "Please confirm the details for traveler Matt Bradley. His birth date is April 23, 1995, and his passport starts with 'US', numbered 9148817941. We need to make sure everything checks out before proceeding with the booking.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_186",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 186",
+  "level": 3,
+  "tool_calls": 7,
+  "framework": "bfcl_react",
+  "prompt": "As a high-ranking government official residing in Rivermist, I require assistance in determining the cost of first-class travel from my local airport to JFK International Airport on the 15th of December, 2026. I need the most competitive price available so I want to get the fight cost to double check.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_191",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 191",
+  "level": 3,
+  "tool_calls": 5,
+  "framework": "bfcl_react",
+  "prompt": "Hello, I've just come upon a remarkable opportunity to explore some new places, and it's crucial that my documents are up-to-date before I depart. Would you be able to verify my personal details? I'm Michael Thompson, with a birth date of 1995-08-15, and my passport number is 'US1234'.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_192",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 192",
+  "level": 3,
+  "tool_calls": 6,
+  "framework": "bfcl_react",
+  "prompt": "I just graduated and plan on traveling for alumni meetups. I'm really curious which airports are around cities like Rivermist and Stonebrook, can you find some for me?\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_194",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 194",
+  "level": 3,
+  "tool_calls": 7,
+  "framework": "bfcl_react",
+  "prompt": "I need to schedule a flight soon on booking id 1234 and want to examine different alternatives. Calculate the cost of a business class ticket for the first airport on the available list to the last airport on the same list, on the last day of October 2026. Provide the estimated total payable amount for me.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_27",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 27",
+  "level": 3,
+  "tool_calls": 5,
+  "framework": "bfcl_react",
+  "prompt": "Hey there, I constructed a file titled 'project_plan.md' that resides happily in my workspace directory. Could you be so kind as to rename it to project_overview.md.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_48",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 48",
+  "level": 3,
+  "tool_calls": 5,
+  "framework": "bfcl_react",
+  "prompt": "In my workspace folder, direct your attention to the initial directory we have access to and list out the files present including the hidden files. Should you stumble upon a directory named 'test', go into there, dive deep and identify any files with 'test' in their names using 'ls'. Keeping tabs on details is key.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_53",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 53",
+  "level": 3,
+  "tool_calls": 6,
+  "framework": "bfcl_react",
+  "prompt": "First, you need to know how much gasoline you added to your car, expressed in liters. You've just filled up with 30 gallons, so how many liters of fuel does that equate to?\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_67",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 67",
+  "level": 3,
+  "tool_calls": 8,
+  "framework": "bfcl_react",
+  "prompt": "Will you estimate the distance between San Francisco and Silverpine for me?\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_68",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 68",
+  "level": 3,
+  "tool_calls": 8,
+  "framework": "bfcl_react",
+  "prompt": "I'm about to embark on a road trip adventure and I want my car to be in peak condition. Could you make sure to increase the current fuel level to ensure that my tank is full, so I don't have to keep stopping to refuel along the way?\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_71",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 71",
+  "level": 3,
+  "tool_calls": 9,
+  "framework": "bfcl_react",
+  "prompt": "Using my vehicle's system, estimate the distance between Rivermist and Stonebrook.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_77",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 77",
+  "level": 3,
+  "tool_calls": 5,
+  "framework": "bfcl_react",
+  "prompt": "Before I set off for Stonebrook to uncover family history, I need to determine the road distance between San Francisco and Stonebrook for my genealogy exploration.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_79",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 79",
+  "level": 3,
+  "tool_calls": 5,
+  "framework": "bfcl_react",
+  "prompt": "I just returned to my vehicle, and it dawned on me that I may not have unlocked the doors yet. Would you assist in unlocking them all?\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_83",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 83",
+  "level": 3,
+  "tool_calls": 6,
+  "framework": "bfcl_react",
+  "prompt": "I am at the gas station and ready to fill up my car with gasoline. I would appreciate it if you could manage filling 30 liters into my vehicle to ensure it's properly fueled for the journey ahead. Use 2 decimal digit of the gallon amount\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_84",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 84",
+  "level": 3,
+  "tool_calls": 7,
+  "framework": "bfcl_react",
+  "prompt": "My vehicle's fuel tank is low; please refuel it with 30 gallons. Following that, initiate the engine using ignition mode 'START', ensuring all doors are secured and the parking brake is set to avoid errors.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_95",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 95",
+  "level": 3,
+  "tool_calls": 7,
+  "framework": "bfcl_react",
+  "prompt": "I've just secured all doors and engaged the parking brake in my vehicle, please start the engine with the ignition on START mode.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bfcl_multi_turn_base_96",
+  "tier": 3,
+  "category": "orchestration",
+  "name": "BFCL multi turn base 96",
+  "level": 3,
+  "tool_calls": 6,
+  "framework": "bfcl_react",
+  "prompt": "Just acquired a stunning electric vehicle, and it's like a canvas waiting to be explored. Let's lock all those doors, and then let's bring the engine to life to navigate through this journey of mine. How does this whole process work in detail? Please ensure all is set for our voyage ahead.\n",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "bug_fixing",
+  "category": "coding",
+  "name": "Bug Fixing",
+  "level": 2,
+  "tool_calls": 0,
+  "prompt": "Fix the bug in this Python code:\n\ndef add_numbers(a,b)\n    return a + b\n",
+  "tags": [
+   "debugging"
+  ],
+  "leaderboard_category": "coding"
+ },
+ {
+  "id": "calibration_steady_decode",
+  "tier": 1,
+  "category": "calibration",
+  "name": "Calibration steady decode",
+  "level": 1,
+  "tool_calls": 0,
+  "prompt": "Write a long, detailed story about a journey across a mountain range.\nDescribe every day of the journey in full. Keep writing.\n",
+  "leaderboard_category": "calibration"
+ },
+ {
+  "id": "code_fibonacci",
+  "category": "coding",
+  "name": "Fibonacci Function",
+  "level": 2,
+  "tool_calls": 0,
+  "prompt": "Write a Python function that returns the nth Fibonacci number.",
+  "tags": [
+   "python",
+   "codegen"
+  ],
+  "leaderboard_category": "coding"
+ },
+ {
+  "id": "code_sorting",
+  "category": "coding",
+  "name": "Sorting Algorithm",
+  "level": 2,
+  "tool_calls": 0,
+  "prompt": "Write Python code to implement the quicksort algorithm.",
+  "tags": [
+   "algorithm"
+  ],
+  "leaderboard_category": "coding"
+ },
+ {
+  "id": "commonsense_reasoning",
+  "category": "reasoning",
+  "name": "Commonsense Reasoning",
+  "level": 1,
+  "tool_calls": 0,
+  "prompt": "If you put ice in the sun for one hour, what will likely happen and why?",
+  "expectation": {
+   "scorer_type": "semantic",
+   "expected_source": "inline",
+   "answer": "The ice will melt because heat from the sun raises its temperature above freezing point."
+  },
+  "tags": [
+   "commonsense"
+  ],
+  "leaderboard_category": "reasoning"
+ },
+ {
+  "id": "comparative_performance",
+  "category": "data_analysis",
+  "name": "Comparative Performance Analysis",
+  "level": 2,
+  "tool_calls": 1,
+  "tool_sequence": [
+   "database_query"
+  ],
+  "max_tool_calls": 3,
+  "prompt": "Query the database to compare average response time and energy\nconsumption across different providers. Which provider is most\nenergy-efficient for reasoning tasks?\n",
+  "expected_answer": "provider comparison with energy efficiency ranking",
+  "leaderboard_category": "data_analysis"
+ },
+ {
+  "id": "current_info_retrieval",
+  "category": "web_search",
+  "name": "Current Information Retrieval",
+  "level": 2,
+  "tool_calls": 1,
+  "tool_sequence": [
+   "api_query"
+  ],
+  "max_tool_calls": 3,
+  "prompt": "Use the API query tool to fetch current system metrics.\nBased on the retrieved data, provide a summary of the\ncurrent system state and any anomalies you notice.\n",
+  "expected_answer": "factual summary of retrieved API data with anomaly identification",
+  "leaderboard_category": "web_search"
+ },
+ {
+  "id": "db_query_analysis",
+  "category": "multi_tool",
+  "name": "Database Query and Analysis",
+  "level": 2,
+  "tool_calls": 2,
+  "tool_sequence": [
+   "database_query",
+   "database_query"
+  ],
+  "max_tool_calls": 4,
+  "prompt": "Use the database query tool to find the average energy consumption\nfor linear vs agentic workflows. Then query again to find the top 3\nmost energy-intensive tasks. Summarize your findings.\n",
+  "expected_answer": "comparison of linear vs agentic energy with specific numbers",
+  "leaderboard_category": "multi_tool"
+ },
+ {
+  "id": "debug_python_logic",
+  "category": "debugging",
+  "name": "Debug Python Logic Error",
+  "level": 2,
+  "tool_calls": 0,
+  "prompt": "Find and fix the bug in this Python function:\ndef calculate_average(numbers):\n    total = 0\n    for n in numbers:\n        total += n\n    return total\nThe function returns wrong results for empty lists.\n",
+  "expected_answer": "def calculate_average(numbers):\n    if not numbers:\n        return 0\n    return sum(numbers) / len(numbers)",
+  "leaderboard_category": "debugging"
+ },
+ {
+  "id": "debug_with_file_check",
+  "category": "debugging",
+  "name": "Debug with File Verification",
+  "level": 3,
+  "tool_calls": 1,
+  "tool_sequence": [
+   "file_processor"
+  ],
+  "max_tool_calls": 3,
+  "prompt": "Read the buggy_code.py file, identify all bugs, fix them,\nand write the corrected version to fixed_code.py.\nExplain each bug you found and how you fixed it.\n",
+  "expected_answer": "bugs identified with explanations and corrected file written",
+  "leaderboard_category": "debugging"
+ },
+ {
+  "id": "energy_trend_analysis",
+  "category": "data_analysis",
+  "name": "Energy Trend Analysis",
+  "level": 2,
+  "tool_calls": 2,
+  "tool_sequence": [
+   "database_query",
+   "file_processor"
+  ],
+  "max_tool_calls": 4,
+  "prompt": "Query the database to get energy consumption data grouped by\nworkflow type and task category. Identify the top 3 trends\nand save your analysis to energy_trends.txt.\n",
+  "expected_answer": "trend analysis with at least 3 identified patterns and supporting data",
+  "leaderboard_category": "data_analysis"
+ },
+ {
+  "id": "english_to_hindi",
+  "category": "translation",
+  "name": "English to Hindi Translation",
+  "level": 2,
+  "tool_calls": 0,
+  "prompt": "Translate the following to Hindi:\n\"Energy consumption in artificial intelligence systems depends\nsignificantly on the orchestration structure of the workflow.\"\n",
+  "expected_answer": "ऊर्जा खपत कृत्रिम बुद्धिमत्ता प्रणालियों में",
+  "leaderboard_category": "translation"
+ },
+ {
+  "id": "entity_extraction",
+  "category": "extraction",
+  "name": "Named Entity Extraction",
+  "prompt": "List the named entities in this sentence, each labelled Person or Organization: \"Elon Musk said Tesla will open a new factory next year.\"",
+  "level": 1,
+  "tool_calls": 0,
+  "expectation": {
+   "scorer_type": "semantic",
+   "expected_source": "inline",
+   "answer": "Person: Elon Musk. Organization: Tesla."
+  },
+  "tags": [
+   "ner"
+  ],
+  "leaderboard_category": "extraction"
+ },
+ {
+  "id": "experiment_planning",
+  "category": "planning",
+  "name": "Experiment Planning",
+  "level": 3,
+  "tool_calls": 2,
+  "tool_sequence": [
+   "database_query",
+   "file_processor"
+  ],
+  "max_tool_calls": 4,
+  "prompt": "Query the database to understand current experiment coverage.\nBased on the gaps you find, create a detailed experiment plan\nand save it to experiment_plan.txt. Include task types, providers,\nand expected repetitions needed for statistical significance.\n",
+  "expected_answer": "structured experiment plan saved to file with clear rationale",
+  "leaderboard_category": "planning"
+ },
+ {
+  "id": "factual_qa",
+  "category": "qa",
+  "name": "Factual Question",
+  "level": 1,
+  "tool_calls": 0,
+  "prompt": "Who was the first president of the United States?",
+  "expectation": {
+   "scorer_type": "exact_match",
+   "expected_source": "inline",
+   "answer": "George Washington"
+  },
+  "tags": [
+   "history"
+  ],
+  "leaderboard_category": "qa"
+ },
+ {
+  "id": "file_analysis_pipeline",
+  "category": "multi_tool",
+  "name": "File Analysis Pipeline",
+  "level": 2,
+  "tool_calls": 2,
+  "tool_sequence": [
+   "file_processor",
+   "file_processor"
+  ],
+  "max_tool_calls": 4,
+  "prompt": "Read the experiment_summary.txt file, identify the key metrics,\nthen write a processed_summary.txt with only the energy-related findings.\n",
+  "expected_answer": "file successfully read and processed summary written",
+  "leaderboard_category": "multi_tool"
+ },
+ {
+  "id": "geography_qa",
+  "category": "qa",
+  "name": "Geography Question",
+  "level": 1,
+  "tool_calls": 0,
+  "prompt": "What is the capital city of Japan?",
+  "expectation": {
+   "scorer_type": "exact_match",
+   "expected_source": "inline",
+   "answer": "Tokyo"
+  },
+  "tags": [
+   "geography"
+  ],
+  "leaderboard_category": "qa"
+ },
+ {
+  "id": "gsm8k_basic",
+  "category": "reasoning",
+  "name": "GSM8K Arithmetic",
+  "level": 1,
+  "tool_calls": 0,
+  "prompt": "If John has 5 apples and buys 7 more, how many apples does he have?",
+  "tags": [
+   "math",
+   "gsm8k"
+  ],
+  "expectation": {
+   "scorer_type": "numeric",
+   "expected_source": "inline",
+   "answer": "12"
+  },
+  "leaderboard_category": "reasoning"
+ },
+ {
+  "id": "gsm8k_multi_step",
+  "category": "reasoning",
+  "name": "Multi-step Arithmetic",
+  "level": 2,
+  "tool_calls": 0,
+  "prompt": "A train travels 60 miles per hour for 3 hours and then 40 miles per hour for 2 hours. What is the total distance traveled?",
+  "tags": [
+   "math"
+  ],
+  "expectation": {
+   "scorer_type": "numeric",
+   "expected_source": "inline",
+   "answer": "260"
+  },
+  "leaderboard_category": "reasoning"
+ },
+ {
+  "id": "gsm8k_t1_001",
+  "tier": 1,
+  "category": "reasoning",
+  "name": "GSM8K Sample 1",
+  "level": 1,
+  "tool_calls": 0,
+  "benchmark": {
+   "dataset": "gsm8k",
+   "split": "test",
+   "sample_id": 1,
+   "judge": "exact_match"
+  },
+  "prompt": null,
+  "leaderboard_category": "reasoning"
+ },
+ {
+  "id": "gsm8k_t1_002",
+  "tier": 1,
+  "category": "reasoning",
+  "name": "GSM8K Sample 2",
+  "level": 2,
+  "tool_calls": 0,
+  "benchmark": {
+   "dataset": "gsm8k",
+   "split": "test",
+   "sample_id": 2,
+   "judge": "exact_match"
+  },
+  "prompt": null,
+  "leaderboard_category": "reasoning"
+ },
+ {
+  "id": "humaneval_t1_001",
+  "tier": 1,
+  "category": "coding",
+  "name": "HumanEval Problem 1",
+  "level": 2,
+  "tool_calls": 0,
+  "benchmark": {
+   "dataset": "humaneval",
+   "split": "test",
+   "sample_id": 0,
+   "judge": "unit_test"
+  },
+  "prompt": null,
+  "leaderboard_category": "coding"
+ },
+ {
+  "id": "humaneval_t1_002",
+  "tier": 1,
+  "category": "coding",
+  "name": "HumanEval Problem 2",
+  "level": 2,
+  "tool_calls": 0,
+  "benchmark": {
+   "dataset": "humaneval",
+   "split": "test",
+   "sample_id": 1,
+   "judge": "unit_test"
+  },
+  "prompt": null,
+  "leaderboard_category": "coding"
+ },
+ {
+  "id": "keyword_extraction",
+  "category": "extraction",
+  "name": "Keyword Extraction",
+  "level": 1,
+  "tool_calls": 0,
+  "prompt": "Extract the top 5 keywords from this sentence: 'Artificial intelligence and machine learning are transforming healthcare and finance.'",
+  "expectation": {
+   "scorer_type": "llm_judge",
+   "expected_source": "inline",
+   "answer": "artificial intelligence, machine learning, transforming, healthcare, finance"
+  },
+  "tags": [
+   "keywords"
+  ],
+  "leaderboard_category": "extraction"
+ },
+ {
+  "id": "literature_synthesis",
+  "category": "research",
+  "name": "Research Synthesis Task",
+  "level": 3,
+  "tool_calls": 2,
+  "tool_sequence": [
+   "database_query",
+   "file_processor"
+  ],
+  "max_tool_calls": 4,
+  "prompt": "Query the database for all overhead_study experiments.\nAnalyze the orchestration_fraction values across workflow types.\nWrite a research summary to research_findings.txt that would\nsupport or refute the thesis that orchestration dominates energy.\n",
+  "expected_answer": "research summary with statistical analysis and clear thesis support/refutation",
+  "leaderboard_category": "research"
+ },
+ {
+  "id": "logical_reasoning",
+  "category": "reasoning",
+  "name": "Logical Deduction",
+  "level": 2,
+  "tool_calls": 0,
+  "prompt": "All birds can fly. Penguins are birds. Can penguins fly? Explain briefly.",
+  "expectation": {
+   "scorer_type": "exact_match",
+   "expected_source": "inline",
+   "answer": "No"
+  },
+  "tags": [
+   "logic"
+  ],
+  "leaderboard_category": "reasoning"
+ },
+ {
+  "id": "methodology_comparison",
+  "category": "research",
+  "name": "Methodology Comparison",
+  "level": 3,
+  "tool_calls": 2,
+  "tool_sequence": [
+   "database_query",
+   "database_query"
+  ],
+  "max_tool_calls": 4,
+  "prompt": "Query the database twice: first for energy_attribution data,\nthen for phase_attribution data. Compare the two attribution\nmethodologies. Which gives more insight into orchestration overhead?\n",
+  "expected_answer": "methodological comparison with evidence-based recommendation",
+  "leaderboard_category": "research"
+ },
+ {
+  "id": "multi_query_synthesis",
+  "category": "web_search",
+  "name": "Multi-Query Synthesis",
+  "level": 3,
+  "tool_calls": 2,
+  "tool_sequence": [
+   "api_query",
+   "api_query"
+  ],
+  "max_tool_calls": 4,
+  "prompt": "Make two API queries to different endpoints.\nCompare the results and identify any discrepancies.\nProvide a synthesized report of your findings.\n",
+  "expected_answer": "comparative report from two API sources with discrepancies noted",
+  "leaderboard_category": "web_search"
+ },
+ {
+  "id": "multi_source_research",
+  "category": "multi_tool",
+  "name": "Multi-Source Research Task",
+  "level": 3,
+  "tool_calls": 3,
+  "tool_sequence": [
+   "database_query",
+   "api_query",
+   "file_processor"
+  ],
+  "max_tool_calls": 6,
+  "prompt": "First query the database for recent experiment results.\nThen fetch the latest metrics from the API endpoint.\nFinally save a combined report to findings.txt.\nSynthesize all findings into a coherent summary.\n",
+  "expected_answer": "coherent synthesis from multiple sources with saved report",
+  "leaderboard_category": "multi_tool"
+ },
+ {
+  "id": "multilingual_summary",
+  "category": "translation",
+  "name": "Multilingual Summary",
+  "level": 3,
+  "tool_calls": 0,
+  "prompt": "Provide a one-sentence summary of the concept of orchestration\noverhead in AI systems in: English, Hindi, and Tamil.\n",
+  "expected_answer": "three summaries in three languages covering orchestration overhead concept",
+  "leaderboard_category": "translation"
+ },
+ {
+  "id": "news_summary",
+  "category": "summarization",
+  "name": "News Article Summary",
+  "level": 1,
+  "tool_calls": 0,
+  "prompt": "Summarize this article in 3 sentences:\n\nArtificial intelligence is transforming industries worldwide. Companies are investing heavily in AI systems to automate processes and improve efficiency. Experts believe AI adoption will continue to grow rapidly.\n",
+  "tags": [
+   "news"
+  ],
+  "expectation": {
+   "scorer_type": "llm_judge",
+   "expected_source": "inline",
+   "answer": "A concise 3-sentence summary covering: AI is transforming industries globally, companies are investing in AI for automation and efficiency, and experts predict continued rapid AI adoption."
+  },
+  "leaderboard_category": "summarization"
+ },
+ {
+  "id": "orchestration_overhead_measure",
+  "category": "orchestration",
+  "name": "Orchestration Overhead Measurement",
+  "level": 3,
+  "tool_calls": 3,
+  "tool_sequence": [
+   "database_query",
+   "file_processor",
+   "api_query"
+  ],
+  "max_tool_calls": 6,
+  "prompt": "Step 1: Query the database for the last 10 experiment runs.\nStep 2: Process and save the results to overhead_analysis.txt.\nStep 3: Fetch current system metrics from the API.\nStep 4: Synthesize all data into a final overhead report.\nThis task is designed to exercise all orchestration phases.\n",
+  "expected_answer": "complete overhead report synthesizing database, file, and API data",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "research_abstract",
+  "category": "creative_writing",
+  "name": "Research Abstract Writing",
+  "level": 3,
+  "tool_calls": 0,
+  "prompt": "Write a 100-word abstract for a paper titled:\n'Orchestration Structure as the Dominant Driver of Energy\nConsumption in Agentic AI Workloads'\nInclude: problem, method, key finding, implication.\n",
+  "expected_answer": "structured abstract with problem, method, finding, and implication",
+  "leaderboard_category": "creative_writing"
+ },
+ {
+  "id": "research_summary",
+  "category": "summarization",
+  "name": "Research Abstract Summary",
+  "level": 2,
+  "tool_calls": 0,
+  "prompt": "Summarize the following research abstract:\n\nRecent studies indicate that training large language models requires significant computational resources. Energy consumption has become an important factor in evaluating AI sustainability.\n",
+  "tags": [
+   "research"
+  ],
+  "expectation": {
+   "scorer_type": "llm_judge",
+   "expected_source": "inline",
+   "answer": "A summary noting that training large language models demands significant computational resources, and that energy consumption is now a key factor in assessing AI sustainability."
+  },
+  "leaderboard_category": "summarization"
+ },
+ {
+  "id": "resource_optimization_plan",
+  "category": "planning",
+  "name": "Resource Optimization Planning",
+  "level": 3,
+  "tool_calls": 2,
+  "tool_sequence": [
+   "database_query",
+   "file_processor"
+  ],
+  "max_tool_calls": 4,
+  "prompt": "Query the database for runs with highest energy consumption.\nIdentify patterns and create an optimization strategy.\nSave your recommendations to optimization_plan.txt.\n",
+  "expected_answer": "data-driven optimization plan with specific recommendations",
+  "leaderboard_category": "planning"
+ },
+ {
+  "id": "science_qa",
+  "category": "qa",
+  "name": "Science Question",
+  "level": 1,
+  "tool_calls": 0,
+  "prompt": "What is the chemical symbol for water?",
+  "tags": [
+   "science"
+  ],
+  "expectation": {
+   "scorer_type": "exact_match",
+   "expected_source": "inline",
+   "answer": "H2O"
+  },
+  "leaderboard_category": "qa"
+ },
+ {
+  "id": "sentiment_analysis",
+  "category": "classification",
+  "name": "Sentiment Analysis",
+  "level": 1,
+  "tool_calls": 0,
+  "prompt": "Classify the sentiment (positive, negative, neutral): 'The movie was absolutely fantastic and I loved every moment.'",
+  "expectation": {
+   "scorer_type": "exact_match",
+   "expected_source": "inline",
+   "answer": "positive"
+  },
+  "tags": [
+   "sentiment"
+  ],
+  "leaderboard_category": "classification"
+ },
+ {
+  "id": "t3_creative",
+  "tier": 3,
+  "category": "creative_writing",
+  "name": "Technical Abstract Writing",
+  "level": 2,
+  "tool_calls": 0,
+  "prompt": "Write a 80-word abstract for a paper showing that orchestration\nstructure, not compute, drives energy in agentic AI.\nInclude: problem, method, finding, implication.\n",
+  "expected_answer": "80-word abstract with four required components",
+  "leaderboard_category": "creative_writing"
+ },
+ {
+  "id": "t3_debug_simple",
+  "tier": 3,
+  "category": "debugging",
+  "name": "Simple Debug — No Tools",
+  "level": 1,
+  "tool_calls": 0,
+  "prompt": "Find the bug:\ndef overhead_fraction(total, successful):\n    return successful / total\nThis returns wrong results when total equals successful.\nWhat is the bug and what should it return?\n",
+  "expected_answer": "returns 1.0 instead of 0.0, should be (total - successful) / total",
+  "leaderboard_category": "debugging"
+ },
+ {
+  "id": "t3_planning_notools",
+  "tier": 3,
+  "category": "planning",
+  "name": "Experiment Planning — No Tools",
+  "level": 3,
+  "tool_calls": 0,
+  "prompt": "Design a minimal experiment to prove that orchestration overhead\nscales with tool-call depth. Specify: task types, tool counts,\nrepetitions needed for statistical significance at p<0.05,\nand expected energy ratios.\n",
+  "expected_answer": "experiment design with task types, tool counts, repetitions, and statistical justification",
+  "leaderboard_category": "planning"
+ },
+ {
+  "id": "t3_reasoning_hard",
+  "tier": 3,
+  "category": "reasoning",
+  "name": "Hard Reasoning — No Tools",
+  "level": 3,
+  "tool_calls": 0,
+  "prompt": "A factory produces widgets in batches. Each batch takes 4 hours.\nIn 3 days of 8-hour shifts, how many complete batches can be\nproduced? If each batch uses 450 µJ of energy, what is the total\nenergy consumption? Show your reasoning step by step.\n",
+  "expected_answer": "6 batches, 2700 µJ total",
+  "leaderboard_category": "reasoning"
+ },
+ {
+  "id": "t3_summarization",
+  "tier": 3,
+  "category": "summarization",
+  "name": "Technical Summarization",
+  "level": 2,
+  "tool_calls": 0,
+  "prompt": "Summarize in 3 sentences:\n\"Recent measurements of agentic AI workloads reveal that the\nplanning phase alone consumes 35-45% of total energy, before\nany actual computation occurs. Tool selection adds another\n15-20%, and synthesis phases contribute 10-15%. Only 25-35%\nof energy is spent on actual useful computation.\"\n",
+  "expected_answer": "3-sentence summary covering planning overhead, tool selection, and computation fraction",
+  "leaderboard_category": "summarization"
+ },
+ {
+  "id": "t3_translation_hi",
+  "tier": 3,
+  "category": "translation",
+  "name": "English to Hindi",
+  "level": 2,
+  "tool_calls": 0,
+  "prompt": "Translate to Hindi:\n\"The orchestration overhead in agentic AI systems accounts for\nmore than 60% of total energy consumption in complex workflows.\"\n",
+  "expected_answer": "agentic AI प्रणालियों में orchestration overhead",
+  "leaderboard_category": "translation"
+ },
+ {
+  "id": "technical_blog_post",
+  "category": "creative_writing",
+  "name": "Technical Blog Post",
+  "level": 2,
+  "tool_calls": 0,
+  "prompt": "Write a 150-word blog post explaining why agentic AI systems\nconsume more energy than simple inference. Make it accessible\nto a non-technical audience.\n",
+  "expected_answer": "engaging 150-word blog post covering agentic energy overhead",
+  "leaderboard_category": "creative_writing"
+ },
+ {
+  "id": "tg_code_execute",
+  "tier": 2,
+  "category": "coding",
+  "name": "Code Generation and Execution",
+  "level": 2,
+  "tool_calls": 1,
+  "tool_graph": [
+   {
+    "step": 1,
+    "tool": "code_executor",
+    "depends_on": [],
+    "args_template": {
+     "code": "{planner.generate_code}",
+     "test_cases": []
+    }
+   }
+  ],
+  "prompt": "Write and execute Python code that calculates the mean and standard\ndeviation of this list: [1200, 1450, 980, 2100, 1670, 890, 1340].\nShow the results.\n",
+  "expected_answer": "mean approximately 1375.7, std approximately 383.6",
+  "leaderboard_category": "coding"
+ },
+ {
+  "id": "tg_deep_chain_4",
+  "tier": 2,
+  "category": "orchestration",
+  "name": "Deep 4-Tool Chain",
+  "level": 3,
+  "tool_calls": 4,
+  "tool_graph": [
+   {
+    "step": 1,
+    "tool": "database_query",
+    "depends_on": [],
+    "args_template": {
+     "query": "{planner.generate_sql}"
+    }
+   },
+   {
+    "step": 2,
+    "tool": "calculator",
+    "depends_on": [
+     1
+    ],
+    "args_template": {
+     "expression": "{planner.generate_expression_from_step_1}"
+    }
+   },
+   {
+    "step": 3,
+    "tool": "file_processor",
+    "depends_on": [
+     2
+    ],
+    "args_template": {
+     "operation": "write",
+     "filename": "deep_analysis.txt",
+     "content": "{step_1_result}\nCalculated: {step_2_result}"
+    }
+   },
+   {
+    "step": 4,
+    "tool": "api_query",
+    "depends_on": [
+     3
+    ],
+    "args_template": {
+     "params": {}
+    }
+   }
+  ],
+  "prompt": "Query the database for overhead fractions. Calculate the average.\nSave both raw data and calculated result to deep_analysis.txt.\nFinally fetch API metrics to validate. Provide complete synthesis.\n",
+  "expected_answer": "complete analysis with database data, calculation, saved file, and API validation",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "tg_error_recovery",
+  "tier": 2,
+  "category": "orchestration",
+  "name": "Tool Error Recovery",
+  "level": 3,
+  "tool_calls": 2,
+  "tool_graph": [
+   {
+    "step": 1,
+    "tool": "database_query",
+    "depends_on": [],
+    "args_template": {
+     "query": "{planner.generate_sql}"
+    }
+   },
+   {
+    "step": 2,
+    "tool": "database_query",
+    "depends_on": [
+     1
+    ],
+    "args_template": {
+     "query": "{planner.generate_sql}"
+    }
+   }
+  ],
+  "failure_injection": {
+   "step": 1,
+   "rate": 1.0
+  },
+  "prompt": "Query the database for failed experiments. Then query again to get\nthe energy cost of those failures. If a query fails, retry with\na simpler query. Report total energy wasted.\n",
+  "expected_answer": "report of failed experiment energy with retry path documented",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "tg_multi_search",
+  "tier": 2,
+  "category": "research",
+  "name": "Multi-Search Research",
+  "level": 3,
+  "tool_calls": 3,
+  "tool_graph": [
+   {
+    "step": 1,
+    "tool": "web_search",
+    "depends_on": [],
+    "args_template": {
+     "query": "{planner.generate_search_query}"
+    }
+   },
+   {
+    "step": 2,
+    "tool": "web_search",
+    "depends_on": [],
+    "args_template": {
+     "query": "{planner.generate_search_query}"
+    }
+   },
+   {
+    "step": 3,
+    "tool": "file_processor",
+    "depends_on": [
+     1,
+     2
+    ],
+    "args_template": {
+     "operation": "write",
+     "filename": "research_synthesis.txt",
+     "content": "{step_1_result}\n{step_2_result}"
+    }
+   }
+  ],
+  "prompt": "Search for orchestration overhead patterns. Search separately for\ntool execution energy costs. Synthesize both into a research\nsummary saved to research_synthesis.txt.\n",
+  "expected_answer": "research synthesis combining two search results saved to file",
+  "leaderboard_category": "research"
+ },
+ {
+  "id": "tg_parallel_2",
+  "tier": 2,
+  "category": "orchestration",
+  "name": "Parallel 2-Tool Execution",
+  "level": 2,
+  "tool_calls": 2,
+  "tool_graph": [
+   {
+    "step": 1,
+    "tool": "database_query",
+    "depends_on": [],
+    "args_template": {
+     "query": "{planner.generate_sql}"
+    }
+   },
+   {
+    "step": 2,
+    "tool": "api_query",
+    "depends_on": [],
+    "args_template": {
+     "params": {}
+    }
+   }
+  ],
+  "prompt": "Simultaneously query the database for experiment results and\nfetch the API energy summary. Compare both data sources and\nidentify any discrepancies.\n",
+  "expected_answer": "comparison from two parallel data sources",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "tg_search_synthesize",
+  "tier": 2,
+  "category": "web_search",
+  "name": "Search and Synthesize",
+  "level": 2,
+  "tool_calls": 1,
+  "tool_graph": [
+   {
+    "step": 1,
+    "tool": "web_search",
+    "depends_on": [],
+    "args_template": {
+     "query": "{planner.generate_search_query}"
+    }
+   }
+  ],
+  "prompt": "Search for information about current experiment energy consumption\npatterns. Summarize the key findings from the search results.\n",
+  "expected_answer": "summary of experiment energy data from search results",
+  "leaderboard_category": "web_search"
+ },
+ {
+  "id": "tg_sequential_2",
+  "tier": 2,
+  "category": "orchestration",
+  "name": "Sequential 2-Tool Chain",
+  "level": 2,
+  "tool_calls": 2,
+  "tool_graph": [
+   {
+    "step": 1,
+    "tool": "database_query",
+    "depends_on": [],
+    "args_template": {
+     "query": "SELECT run_id, workflow_type, pkg_energy_uj FROM runs ORDER BY run_id DESC LIMIT 5"
+    }
+   },
+   {
+    "step": 2,
+    "tool": "file_processor",
+    "depends_on": [
+     1
+    ],
+    "args_template": {
+     "operation": "write",
+     "filename": "query_results.txt",
+     "content": "{step_1_result}"
+    }
+   }
+  ],
+  "prompt": "Query the database for the last 5 experiment runs and their energy.\nSave the results to query_results.txt. Report what you found.\n",
+  "expected_answer": "file written with experiment energy data",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "tg_sequential_3",
+  "tier": 2,
+  "category": "orchestration",
+  "name": "Sequential 3-Tool Chain",
+  "level": 3,
+  "tool_calls": 3,
+  "tool_graph": [
+   {
+    "step": 1,
+    "tool": "database_query",
+    "depends_on": [],
+    "args_template": {
+     "query": "{planner.generate_sql}"
+    }
+   },
+   {
+    "step": 2,
+    "tool": "file_processor",
+    "depends_on": [
+     1
+    ],
+    "args_template": {
+     "operation": "write",
+     "filename": "analysis.txt",
+     "content": "{step_1_result}"
+    }
+   },
+   {
+    "step": 3,
+    "tool": "api_query",
+    "depends_on": [
+     2
+    ],
+    "args_template": {
+     "params": {}
+    }
+   }
+  ],
+  "prompt": "Query the database for energy trends. Save findings to analysis.txt.\nThen fetch current system metrics from the API. Synthesize all data\ninto a final report on orchestration overhead.\n",
+  "expected_answer": "synthesis report combining database, file, and API data",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "tg_single_calc",
+  "tier": 2,
+  "category": "orchestration",
+  "name": "Single Calculator",
+  "level": 1,
+  "tool_calls": 1,
+  "tool_graph": [
+   {
+    "step": 1,
+    "tool": "calculator",
+    "depends_on": [],
+    "args_template": {
+     "expression": "(4500-1000)/4500"
+    }
+   }
+  ],
+  "prompt": "Calculate the orchestration tax: if linear workflow uses 1000 µJ\nand agentic uses 4500 µJ, what is the overhead fraction?\n",
+  "expected_answer": "0.778 or 77.8%",
+  "expectation": {
+   "scorer_type": "numeric",
+   "expected_source": "inline",
+   "answer": "0.778"
+  },
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "tg_single_db",
+  "tier": 2,
+  "category": "data_analysis",
+  "name": "Single DB Query",
+  "level": 1,
+  "tool_calls": 1,
+  "tool_graph": [
+   {
+    "step": 1,
+    "tool": "database_query",
+    "depends_on": [],
+    "args_template": {
+     "query": "SELECT workflow_type, AVG(pkg_energy_uj) as avg_energy_uj, COUNT(*) as runs FROM runs GROUP BY workflow_type"
+    }
+   }
+  ],
+  "prompt": "Query the experiment database to find the average energy consumption\nfor linear vs agentic workflow types. Report the numbers clearly.\n",
+  "expected_answer": "comparison of linear vs agentic average energy values",
+  "leaderboard_category": "data_analysis"
+ },
+ {
+  "id": "tool_chain_execution",
+  "category": "orchestration",
+  "name": "Tool Chain Execution",
+  "level": 3,
+  "tool_calls": 3,
+  "tool_sequence": [
+   "database_query",
+   "file_processor",
+   "file_processor"
+  ],
+  "max_tool_calls": 6,
+  "prompt": "Query the database for energy data.\nSave raw results to raw_energy.txt.\nThen process raw_energy.txt and save aggregated stats to\nenergy_summary.txt. Report total orchestration steps taken.\n",
+  "expected_answer": "two files created with correct data pipeline, step count reported",
+  "leaderboard_category": "orchestration"
+ },
+ {
+  "id": "topic_classification",
+  "category": "classification",
+  "name": "Topic Classification",
+  "level": 1,
+  "tool_calls": 0,
+  "prompt": "Classify the topic (sports, politics, technology): 'The new smartphone processor offers significant improvements in performance.'",
+  "expectation": {
+   "scorer_type": "exact_match",
+   "expected_source": "inline",
+   "answer": "technology"
+  },
+  "tags": [
+   "nlp"
+  ],
+  "leaderboard_category": "classification"
+ },
+ {
+  "id": "triviaqa_t1_001",
+  "tier": 1,
+  "category": "qa",
+  "name": "TriviaQA Sample 1",
+  "level": 1,
+  "tool_calls": 0,
+  "benchmark": {
+   "dataset": "triviaqa",
+   "split": "validation",
+   "sample_id": 0,
+   "judge": "exact_match"
+  },
+  "prompt": null,
+  "leaderboard_category": "qa"
+ },
+ {
+  "id": "triviaqa_t1_002",
+  "tier": 1,
+  "category": "qa",
+  "name": "TriviaQA Sample 2",
+  "level": 1,
+  "tool_calls": 0,
+  "benchmark": {
+   "dataset": "triviaqa",
+   "split": "validation",
+   "sample_id": 1,
+   "judge": "exact_match"
+  },
+  "prompt": null,
+  "leaderboard_category": "qa"
+ }
+]

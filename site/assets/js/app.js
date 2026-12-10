@@ -138,7 +138,7 @@ function tasks(arg) {
     const t = decodeURIComponent(arg), gs = S.goals.filter(g => g.task === t && g.experiment === 'Campaign');
     const by = [...group(gs.filter(g => !g.reason), rowKey)].map(([n, x]) => [{ h: rowLink(n), v: n, left: true }, wfLabel(x[0].workflow), x.length, sum(x.map(g => g.correct ?? 0)) + ' / ' + x.filter(g => g.correct != null).length, { h: fmt(mean(x.map(g => g.chip))), v: mean(x.map(g => g.chip)) }, { h: fmt(mean(x.map(g => g.seconds)), 1), v: mean(x.map(g => g.seconds)) }, { h: fmt(mean(x.map(g => g.tokens))), v: mean(x.map(g => g.tokens)) }]);
     view().innerHTML = head('Task', esc(t), `Category: ${esc(gs[0]?.category)}. Every configuration's result on this task, then every campaign goal.`) + table(['Configuration', 'Workflow', 'Goals', 'Correct', 'Mean chip J', 'Mean s', 'Mean tokens'], by) + '<h2>Goals</h2>' + goalTable(gs);
-    sortable(); return;
+    sortable(); suitePanel(t); return;
   }
   view().innerHTML = head('Task suite', 'Every task, every configuration', 'The heat map shows the mean chip energy per goal for each task and configuration (teal is low, red is high, empty means not run). Click a task for its details.') +
     `<div class="controls">${select('wf', 'Workflow', { linear: 'Single call', agentic: 'Agent' }, 'linear')}${select('m', 'Reading', READINGS, 'chip')}</div><div id="out"></div>`;
@@ -153,6 +153,17 @@ function tasks(arg) {
     sortable($('out'));
   };
   view().querySelectorAll('select').forEach(n => n.onchange = render); render();
+}
+
+
+// the exact task definition from the published suite (data/suite/)
+async function suitePanel(id) {
+  const T = await json('data/suite/tasks.json', true), R = (await json('data/suite/rubrics.json', true)) || [], v = await json('data/suite/version.json', true);
+  const t = (T || []).find(x => x.id === id); if (!t) return;
+  const show = x => typeof x === 'object' ? `<pre>${esc(JSON.stringify(x, null, 1))}</pre>` : esc(x);
+  const rub = R.find(r => r.task_category === t.category);
+  const h = document.querySelector('#view h1'); if (!h) return;
+  (h.nextElementSibling || h).insertAdjacentHTML('afterend', `<div class="panel"><div class="eyebrow">What exactly was run · suite ${esc(v?.suite)} (${esc(v?.fingerprint)})</div><h3>${esc(t.name || t.id)}</h3><p>${esc(t.description || '')}</p><h3>Prompt</h3><pre>${esc(t.prompt ?? '—')}</pre><h3>How success is decided</h3>${show(t.expectation ?? 'judge with the category rubric')}${rub ? `<h3>Judge rubric (${esc(t.category)})</h3>${show(rub.rubric || rub.judge_method)}` : ''}<details><summary><b>Full task definition</b></summary>${show(t)}</details></div>`);
 }
 
 // ---------- Agents
@@ -330,7 +341,7 @@ async function data() {
   view().innerHTML = head('Data', 'Download everything', 'The data behind this site, in the form the site uses. The full database (SQLite and Parquet, with raw samples) is published as a versioned dataset.') +
     table(['File', 'What it holds', 'Download'], files.map(([f, d]) => [{ h: `<code>${f}</code>`, v: f, left: true }, { h: esc(d), v: d, left: true }, `<a href="data/${f}" download>download</a>`])) +
     `<h2>Data model</h2><div class="grid2"><div class="panel"><h3>goals</h3><p>id, model, engine, workflow, task, category, experiment, completed, correct (1, 0 or empty), exclusion, flag, chip_j, board_j, gpu_j, dcgm_j, cpu_j, seconds, tokens</p></div><div class="panel"><h3>attempts</h3><p>goal_id, attempt, run_id, outcome, failure, seconds, chip_j, board_j, gpu_j, dcgm_j, cpu_j, cpu_p_j, cpu_e_j, idle_j</p></div><div class="panel"><h3>rails</h3><p>goal_id, attempt, run_id, rail, energy_j, samples</p></div><div class="panel"><h3>checks</h3><p>goal_id, attempt, run_id, soc_pkg_vs_package_pct, rail_sum_vs_soc_pkg_pct, cpu_gpu_rail_vs_counters_pct, gpu_rail_vs_counter_pct, dcgm_vs_gpu_counter_pct, sys_total_minus_dc_input_w</p></div><div class="panel"><h3>phases</h3><p>goal_id, attempt, run_id, phase, seconds, chip_j, gpu_j, cpu_p_j, cpu_e_j</p></div><div class="panel"><h3>trust</h3><p>goal_id, run_id, seconds, diff_pct, flag</p></div></div>
-    <h2>Provenance</h2><div class="panel"><p>Input archive SHA-256: <code>${esc(S.meta.source)}</code> · data version ${esc(S.meta.version)}</p>${man ? `<p>Release ${esc(man.release)} built ${esc(man.built_utc)}. File hashes are listed in <a href="data/manifest.json">manifest.json</a> and checked on the <a href="#verify">Verify</a> page.</p>` : '<p>manifest.json is added by the release build.</p>'}<p>Not included, by design: prompts, model answers, tool payloads, paths, host names and author names.</p></div>`;
+    <h2>Provenance</h2><div class="panel"><p>Input archive SHA-256: <code>${esc(S.meta.source)}</code> · data version ${esc(S.meta.version)}</p>${man ? `<p>Release ${esc(man.release)} built ${esc(man.built_utc)}. File hashes are listed in <a href="data/manifest.json">manifest.json</a> and checked on the <a href="#verify">Verify</a> page.</p>` : '<p>manifest.json is added by the release build.</p>'}<p>Task prompts, tools and success rules are published in the suite (<code>data/suite/</code>). Not included: model answers, tool payloads, paths, host names and author names.</p></div>`;
   sortable();
 }
 
@@ -346,5 +357,5 @@ async function route() {
 function themeButton() { const light = document.documentElement.classList.contains('light'); $('theme').textContent = light ? '☀ Sky' : '☾ Space'; }
 $('theme').onclick = () => { const light = document.documentElement.classList.toggle('light'); try { localStorage.theme = light ? 'light' : 'dark'; } catch (e) { } themeButton(); };
 themeButton();
-loadCore().then(async () => { const man = await json('data/manifest.json', true); if (man?.release) $('ver').textContent = man.release; addEventListener('hashchange', route); route(); })
+loadCore().then(async () => { const man = await json('data/manifest.json', true); if (man?.release) $('ver').textContent = man.release; const sv = await json('data/suite/version.json', true); if (sv) $('ver').textContent += ` · suite ${sv.suite} (${sv.fingerprint})`; addEventListener('hashchange', route); route(); })
   .catch(e => { view().innerHTML = `<h1>Could not load the data</h1><p>${esc(e.message)}. If you opened the file directly, serve the folder instead: <code>python -m http.server</code> in <code>site/</code>.</p>`; });

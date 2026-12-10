@@ -1,0 +1,138 @@
+[
+ {
+  "task_category": "reasoning",
+  "metric_type": "scalar",
+  "judge_method": "llm_judge",
+  "threshold": 0.8,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "coding",
+  "metric_type": "testsuite",
+  "judge_method": "unit_test",
+  "threshold": 0.8,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "qa",
+  "metric_type": "binary",
+  "judge_method": "exact_match",
+  "threshold": 1.0,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "summarization",
+  "metric_type": "scalar",
+  "judge_method": "llm_judge",
+  "threshold": 0.75,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "classification",
+  "metric_type": "binary",
+  "judge_method": "exact_match",
+  "threshold": 1.0,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "extraction",
+  "metric_type": "scalar",
+  "judge_method": "llm_judge",
+  "threshold": 0.8,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "custom",
+  "metric_type": "scalar",
+  "judge_method": "llm_judge",
+  "threshold": 0.7,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "multi_tool",
+  "metric_type": "binary",
+  "judge_method": "exact_match",
+  "threshold": 1.0,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "planning",
+  "metric_type": "scalar",
+  "judge_method": "llm_judge",
+  "threshold": 0.8,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "data_analysis",
+  "metric_type": "scalar",
+  "judge_method": "llm_judge",
+  "threshold": 0.8,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "debugging",
+  "metric_type": "binary",
+  "judge_method": "exact_match",
+  "threshold": 1.0,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "research",
+  "metric_type": "scalar",
+  "judge_method": "llm_judge",
+  "threshold": 0.75,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "orchestration",
+  "metric_type": "scalar",
+  "judge_method": "llm_judge",
+  "threshold": 0.7,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "translation",
+  "metric_type": "scalar",
+  "judge_method": "semantic",
+  "threshold": 0.85,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "creative_writing",
+  "metric_type": "scalar",
+  "judge_method": "llm_judge",
+  "threshold": 0.7,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "web_search",
+  "metric_type": "binary",
+  "judge_method": "exact_match",
+  "threshold": 1.0,
+  "rubric": null,
+  "success_threshold": null
+ },
+ {
+  "task_category": "media",
+  "metric_type": "scalar",
+  "judge_method": "semantic",
+  "threshold": 0.8,
+  "rubric": null,
+  "success_threshold": null
+ }
+]
