@@ -44,14 +44,14 @@ function home() {
   const e = H.eng, flip = Math.sign(e.gpu.change) !== Math.sign(e.chip.change);
   const nTasks = tasksOf(S.campaign).size, nCfg = group(S.campaign, cfgName).size;
   view().innerHTML = `<section class="hero"><div>${head('Open benchmark · one NVIDIA GB10 · fifteen readings', 'What does a <span class="grad">correct AI answer</span> cost in energy?', 'GB10Bench measures every goal an AI system was given on one NVIDIA GB10 machine, with fifteen energy readings per attempt, and charges failed attempts and wrong answers to the goals that succeeded. Compare models, precisions, serving engines and workflows, then check every number yourself.')}
-    <div class="controls"><a href="#leaderboard"><button class="primary">Open the leaderboard</button></a><a href="#verify"><button>Verify the data</button></a><a href="#learn"><button>Learn with 50 SQL lessons</button></a></div></div>
+    <div class="controls"><a href="#leaderboard"><button class="primary">Open the leaderboard</button></a><a href="#verify"><button>Verify the data</button></a><a href="#learn"><button>Reproduce the analysis in SQL</button></a></div></div>
     <div><img class="big" src="assets/logo.svg" alt="GB10Bench logo: a chip with an energy bolt, in orbit, with a goal flag"></div></section>
     ${cards([['Campaign goals', fmt(S.campaign.length)], ['Configurations', nCfg, 'models × precisions × engines'], ['Tasks', nTasks], ['Readings per attempt', '15', 'counters, rails and DCGM'], ['Workflows', '2', 'single call and agent']])}
     <h2>Three findings, computed live from the data</h2>
     <div class="grid3">
       <div class="panel finding"><div class="eyebrow">Workflow</div><div class="big grad">${fmt(Math.min(...r), 1)}–${fmt(Math.max(...r), 1)}×</div><p>An agent used this much more chip energy per successful goal than a single call, across ${H.wf.length} configurations. Energy per output token differed by at most ${fmt(Math.max(...tok), 0)}%: agents cost more because they write more, not because each token costs more.</p><a href="#compare/workflow">See the comparison →</a></div>
       <div class="panel finding"><div class="eyebrow">Precision</div><div class="big grad">${fmt(-H.prec.change, 0)}% less</div><p>FP8 instead of bf16 for Qwen3 4B agents on vLLM, per successful goal at the chip, with ${fmt(H.prec.a.success, 0)}% → ${fmt(H.prec.b.success, 0)}% correct answers. For single calls: ${fmt(-H.precLin.change, 0)}% less.</p><a href="#compare/precision">See the comparison →</a></div>
-      <div class="panel finding"><div class="eyebrow">Which reading</div><div class="big grad">${flip ? 'Opposite answers' : 'Same answer'}</div><p>Mistral 7B, SGLang instead of vLLM (flagged session): the GPU counter says ${signed(e.gpu.change, 0)}%, the chip says ${signed(e.chip.change, 0)}%, the CPU ${signed(e.cpu.change, 0)}%. When the CPU side changes, a GPU only lab can pick the wrong engine.</p><a href="#compare/engine">See the comparison →</a></div>
+      <div class="panel finding" id="pfind"><div class="eyebrow">Which reading</div><p class="status">Loading…</p></div>
     </div>
     <h2>Start here</h2>
     <div class="grid3">
@@ -59,12 +59,13 @@ function home() {
       <div class="panel"><h3>🧪 Verify</h3><p>A verification engine re-derives the published numbers in your browser and checks every goal, attempt and reading for consistency.</p><a href="#verify">Run the checks →</a></div>
       <div class="panel"><h3>🛰️ Readings</h3><p>What each of the fifteen readings measures, which overlap, which to trust for how long a task, with live plots from every attempt.</p><a href="#readings">Read the guide →</a></div>
     </div>`;
+  paperFinding();
 }
 
 // ---------- Leaderboard
 function leaderboard() {
   view().innerHTML = head('Leaderboard', 'Energy per AI goal on one GB10', 'One row per configuration and workflow. Each goal carries the energy of its failed attempts; energy per successful goal also carries the energy of wrong answers. Lower is better at the same success rate.') +
-    `<div class="controls">${select('m', 'Energy reading', READINGS, 'chip')}${select('wf', 'Workflow', { all: 'Both workflows', linear: 'Single call', agentic: 'Agent' }, 'all')}${select('eng', 'Engine', { all: 'Both engines', vLLM: 'vLLM', SGLang: 'SGLang' }, 'all')}${select('prec', 'Precision', { all: 'All precisions', bf16: 'bf16', FP8: 'FP8', MXFP4: 'MXFP4' }, 'all')}${select('cohort', 'Tasks', { matched: 'Shared by every row (fair)', all: 'All judged goals of each row' }, 'matched')}<label>Model<input id="q" placeholder="filter"></label><button id="dl">Download CSV</button></div><div id="out"></div>`;
+    `<div id="paperlb"><p class="status">Loading the paper leaderboard…</p></div><h2>Explore all goals</h2><div class="controls">${select('m', 'Energy reading', READINGS, 'chip')}${select('wf', 'Workflow', { all: 'Both workflows', linear: 'Single call', agentic: 'Agent' }, 'all')}${select('eng', 'Engine', { all: 'Both engines', vLLM: 'vLLM', SGLang: 'SGLang' }, 'all')}${select('prec', 'Precision', { all: 'All precisions', bf16: 'bf16', FP8: 'FP8', MXFP4: 'MXFP4' }, 'all')}${select('cohort', 'Tasks', { matched: 'Shared by every row (fair)', all: 'All judged goals of each row' }, 'matched')}<label>Model<input id="q" placeholder="filter"></label><button id="dl">Download CSV</button></div><div id="out"></div>`;
   const render = () => {
     const m = $('m').value, f = g => ($('wf').value === 'all' || g.workflow === $('wf').value) && ($('eng').value === 'all' || g.engine === $('eng').value) && ($('prec').value === 'all' || g.precision === $('prec').value) && g.model.toLowerCase().includes($('q').value.toLowerCase());
     const rows = leaderboardRows(m, { matched: $('cohort').value === 'matched', filter: f }).sort((a, b) => (a.workflow > b.workflow ? -1 : a.workflow < b.workflow ? 1 : (a.epsg ?? 1e12) - (b.epsg ?? 1e12)));
@@ -83,6 +84,7 @@ function leaderboard() {
     $('dl').onclick = () => csvDownload([cols.slice(0, 14), ...rows.map(r => [r.name.replace(/ · (agentic|linear)$/, ''), wfLabel(r.workflow), r.tasks, r.n, r.completed, r.judged, r.correct, r.success?.toFixed(1), r.epg?.toFixed(1), r.epcg?.toFixed(1), r.epsg?.toFixed(1), r.boardEpsg?.toFixed(1), r.jpt?.toFixed(3), r.spg?.toFixed(2)])], 'gb10bench_leaderboard.csv');
   };
   view().querySelectorAll('select,input').forEach(n => n.oninput = render); render();
+  paperBoard();
 }
 
 function rowView(name) {
@@ -222,7 +224,7 @@ async function goal(id) {
     '<h2>Checks between readings</h2>' + table(['Attempt', 'SOC_PKG vs package', 'Rail sum vs SOC_PKG', 'CPU_GPU vs counters', 'GPU rail vs counter', 'DCGM vs GPU counter', 'SYS_TOTAL − DC_INPUT'], aa.map(a => [a.attempt, ...['soc_pkg_vs_package_pct', 'rail_sum_vs_soc_pkg_pct', 'cpu_gpu_rail_vs_counters_pct', 'gpu_rail_vs_counter_pct', 'dcgm_vs_gpu_counter_pct'].map(k => signed(a.check?.[k], 2) + '%'), fmt(a.check?.sys_total_minus_dc_input_W, 2) + ' W'])) +
     (aa.some(a => a.phases?.length) ? '<h2>Agent phases</h2>' + table(['Attempt', 'Phase', 's', 'Chip J', 'GPU J', 'CPU_P J', 'CPU_E J', 'Chip W'], aa.flatMap(a => (a.phases || []).map(p => [a.attempt, esc(p.phase), fmt(p.s, 2), fmt(p.pkg_J, 1), fmt(p.gpu_J, 1), fmt(p.cpup_J, 1), fmt(p.cpue_J, 2), fmt(p.pkg_J / p.s, 1)]))) : '') +
     ([1645, 882].includes(g.id) ? `<p><a href="#trace/${g.id}">Open the sample trace of this goal →</a></p>` : '') +
-    `<div class="note">Reproduce this page with SQL: <code>SELECT * FROM attempts WHERE goal_id = ${g.id}</code> in <a href="#learn">Learn SQL</a>.</div>`;
+    `<div class="note">Reproduce this page with SQL: <code>SELECT * FROM attempts WHERE goal_id = ${g.id}</code> in <a href="#learn">Analysis</a>.</div>`;
   sortable($('det'));
 }
 
@@ -359,3 +361,54 @@ $('theme').onclick = () => { const light = document.documentElement.classList.to
 themeButton();
 loadCore().then(async () => { const man = await json('data/manifest.json', true); if (man?.release) $('ver').textContent = man.release; const sv = await json('data/suite/version.json', true); if (sv) $('ver').textContent += ` · suite ${sv.suite} (${sv.fingerprint})`; addEventListener('hashchange', route); route(); })
   .catch(e => { view().innerHTML = `<h1>Could not load the data</h1><p>${esc(e.message)}. If you opened the file directly, serve the folder instead: <code>python -m http.server</code> in <code>site/</code>.</p>`; });
+
+
+// ---------- Paper leaderboard (Table V of the paper, from leaderboard_paper.json)
+const PREAD = { Chip: 'Package counter (chip)', Board: 'Board input (DC_INPUT)', GPU: 'Firmware GPU counter', DCGM: 'DCGM', CPU: 'CPU counters' };
+let PAPER = null;
+async function paperData() {
+  if (!PAPER) { const r = await fetch('data/leaderboard_paper.json'); if (!r.ok) throw new Error('leaderboard_paper.json missing'); PAPER = await r.json(); }
+  return PAPER;
+}
+function pLead(rows, wf, k) { const v = rows.map(r => r[wf][k]).filter(x => x > 0).sort((a, b) => a - b); return 100 * (1 - v[0] / v[1]); }
+function pOrder(rows, wf, k) { return rows.slice().sort((a, b) => a[wf][k] - b[wf][k]).map(r => r.cfg).join('|'); }
+function pSame(rows, wf) { const o = ['GPU', 'DCGM', 'Chip', 'Board'].map(k => pOrder(rows, wf, k)); return o.every(x => x === o[0]); }
+async function paperFinding() {
+  const el = document.getElementById('pfind'); if (!el) return;
+  try {
+    const P = await paperData(), same = pSame(P.rows, 'linear') && pSame(P.rows, 'agentic');
+    el.innerHTML = `<div class="eyebrow">Which reading</div><div class="big grad">${same ? 'Same order' : 'Different order'}, different gaps</div><p>The GPU counter, DCGM, the package counter and the board rank all ${P.rows.length} configurations ${same ? 'in the same order' : 'differently'} in each workflow. Yet the best agent leads the runner-up by ${fmt(pLead(P.rows, 'agentic', 'GPU'), 1)}% on the GPU counter and ${fmt(pLead(P.rows, 'agentic', 'Board'), 1)}% at the board.</p><a href="#leaderboard">See the leaderboard →</a>`;
+  } catch (e) { el.innerHTML = '<p class="status">Paper leaderboard not available.</p>'; }
+}
+async function paperBoard() {
+  const el = document.getElementById('paperlb'); if (!el) return;
+  let P; try { P = await paperData(); } catch (e) { el.innerHTML = '<p class="status">Paper leaderboard not available.</p>'; return; }
+  el.innerHTML = `<h2>Paper leaderboard</h2><div class="controls"><label>Energy reading<select id="pm">${Object.entries(PREAD).map(([k, v]) => `<option value="${k}"${k === 'Chip' ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label></div><div id="pout"></div>`;
+  const draw = () => {
+    const k = document.getElementById('pm').value, R = P.rows;
+    const best = wf => Math.min(...R.map(r => r[wf][k]));
+    const rank = (wf, v) => 1 + R.filter(r => r[wf][k] < v).length;
+    const pair = (r, f, d = 0, bold = false) => ['linear', 'agentic'].map(wf => {
+      const v = f(r[wf]), b = bold && v === best(wf);
+      return `<span class="${wf === 'agentic' ? 'agent' : 'single'}">${b ? '<b>' : ''}${fmt(v, d)}${b ? '</b>' : ''}</span>`;
+    }).join(' / ');
+    const same = pSame(R, 'linear') && pSame(R, 'agentic');
+    const head = ['Configuration', 'Submitted', 'Completed', 'Judged', 'Correct', 'EpG chip (J)', 'EpCG chip (J)', `EpSG (J), ${PREAD[k]}`, 'Rank', 'Board EpSG (J)', 'J / output token', 'Tokens / success', 'Agent / single EpSG'];
+    document.getElementById('pout').innerHTML =
+      cards([['Shared tasks', P.tasks, 'run by every configuration in both workflows'], ['Judged tasks', P.judged, 'enter EpSG'],
+        ['Same order at every reading', same ? 'yes' : 'no', 'GPU counter, DCGM, chip, board'],
+        ['Lead of the best single call', fmt(pLead(R, 'linear', k), 1) + '%', 'over the runner-up, this reading'],
+        ['Lead of the best agent', fmt(pLead(R, 'agentic', k), 1) + '%', 'over the runner-up, this reading']]) +
+      table(head, R.map(r => [{ h: esc(r.cfg) + (r.flagged ? ' <span class="tag warn" title="flagged session: CPU power rose">⚑</span>' : ''), v: r.cfg, left: true },
+        { h: pair(r, x => x.submitted), v: r.linear.submitted }, { h: pair(r, x => x.completed), v: r.linear.completed },
+        { h: pair(r, x => x.judged), v: r.linear.judged }, { h: pair(r, x => x.correct), v: r.linear.correct },
+        { h: pair(r, x => x.EpG), v: r.linear.EpG }, { h: pair(r, x => x.EpCG), v: r.linear.EpCG },
+        { h: pair(r, x => x[k], 0, true), v: r.linear[k] }, { h: `${rank('linear', r.linear[k])} / ${rank('agentic', r.agentic[k])}`, v: rank('linear', r.linear[k]) },
+        { h: pair(r, x => x.Board, 0, true), v: r.linear.Board }, { h: pair(r, x => x.Jtok, 2), v: r.linear.Jtok },
+        { h: pair(r, x => x.tps, 0), v: r.linear.tps }, { h: fmt(r.agentic[k] / r.linear[k], 2) + '×', v: r.agentic[k] / r.linear[k] }])) +
+      `<div class="legend"><span><i style="background:var(--single)"></i>single call</span><span><i style="background:var(--agent)"></i>agent</span></div>
+      <div class="note"><b>This is Table V of the paper.</b> Each cell gives single call / agent. Counts include repeated submissions; scores weight each of the ${P.tasks} shared tasks equally, and EpSG uses the ${P.judged} judged tasks. Bold marks the lowest EpSG in each workflow. J per output token times tokens per success gives the chip EpSG. ⚑ marks the first vLLM Mistral 7B session, whose CPU power rose. Switching the reading changes every energy column except EpG, EpCG and board EpSG, which stay on their own readings.</div>`;
+    sortable(document.getElementById('pout'));
+  };
+  document.getElementById('pm').oninput = draw; draw();
+}

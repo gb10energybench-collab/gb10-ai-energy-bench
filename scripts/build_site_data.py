@@ -135,6 +135,18 @@ def manifest(inp, release):
     log(f"  manifest.json: {len(files)} files")
 
 
+def paper_leaderboard(inp):
+    try:
+        t = inp.read("paper/generated/leaderboard_paper.json")
+    except Exception:
+        t = None
+    if not t:
+        log("  leaderboard_paper.json not in the inputs: paper leaderboard not written")
+        return
+    (DATA / "leaderboard_paper.json").write_text(t)
+    log("  leaderboard_paper.json: the paper's Table V at every reading")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--inputs", required=True, help="gb10bench_web_inputs.tar.gz or its unpacked folder")
@@ -143,6 +155,7 @@ def main():
     inp = Inputs(a.inputs)
     log(f"building site data from {inp.path.name}...")
     paper_values(inp)
+    paper_leaderboard(inp)
     traces(inp)
     manifest(inp, a.release)
     log("done; run scripts/check_anonymity.sh before pushing")

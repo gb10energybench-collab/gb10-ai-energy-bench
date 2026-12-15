@@ -31,7 +31,7 @@ const show = v => typeof v === 'bigint' ? v.toString() : v instanceof Date ? v.t
 export async function learnView(root, ui) {
   const lessons = await json('data/lessons.json', true) || [];
   const levels = [...new Set(lessons.map(l => l.level))];
-  root.innerHTML = ui.head('Learn SQL', '50 lessons, from one goal to the whole paper', `Every lesson runs here, in your browser, on the same six tables as the paper. Each was tested and shows the result you should get. Edit any query and run it again. The lessons are also in <a href="TUTORIAL.md">TUTORIAL.md</a>.`) +
+  root.innerHTML = ui.head('Analysis', 'Reproduce every number with SQL', `Every lesson runs here, in your browser, on the same six tables as the paper. Each was tested and shows the result you should get. Edit any query and run it again. The lessons are also in <a href="TUTORIAL.md">TUTORIAL.md</a>.`) +
     `<div class="lessons"><div class="panel lessonlist" id="ll">${levels.map(lv => `<h4>${esc(lv)}</h4>` + lessons.filter(l => l.level === lv).map(l => `<button data-id="${l.id}">${l.id}. ${esc(l.title)}</button>`).join('')).join('')}</div>
     <div><div class="panel"><div class="eyebrow" id="lv"></div><h2 id="lt" style="margin-top:6px"></h2><p id="lq"></p>
       <textarea id="sql" spellcheck="false" aria-label="SQL query"></textarea>

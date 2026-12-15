@@ -1,7 +1,7 @@
 {
  "release": "v1.0",
- "built_utc": "2026-12-07 00:28 UTC",
- "inputs_sha256": "c0319390a9b1bb84728d956a60677bef94481a321de61cb57fcd7876405720ce",
+ "built_utc": "2026-12-15 10:51 UTC",
+ "inputs_sha256": "4756402834d0b2b63f76de42094eb04d2344ee7d7c7492f968bf7613a9dfed08",
  "files": [
   {
    "path": "data/details.json",
@@ -14,14 +14,44 @@
    "sha256": "f69390d91583de6f6ea7ee6c451b76c05dfa28edb314381bce4814e15c8a6d41"
   },
   {
+   "path": "data/leaderboard_paper.json",
+   "bytes": 6697,
+   "sha256": "ab7a242dea4c99ddfca5df8eb95039de70cae6b4df2e60e09b726119d2f0e5be"
+  },
+  {
    "path": "data/lessons.json",
    "bytes": 46749,
    "sha256": "d44607c8721d726c248f91bee821eab9df92214611216645e2a0e84645042007"
   },
   {
    "path": "data/paper_values.json",
-   "bytes": 6014,
-   "sha256": "ac1f238aaf8c59cc2f60f73d8ea2fd23729ac3be1ee0ec4bcf1104352a0298d1"
+   "bytes": 7946,
+   "sha256": "48d24ae98daa21292408f0cac6cc0f6f2810ed83d45510c0ab56c43e2d81f9e1"
+  },
+  {
+   "path": "data/suite/harness.json",
+   "bytes": 16510,
+   "sha256": "653fa0718fbfb007acbc5725e0acac3f4cd9794582ab749ec64919df4b3e8dd5"
+  },
+  {
+   "path": "data/suite/rubrics.json",
+   "bytes": 2797,
+   "sha256": "858b421bbee265c6c55d7360905ad7a45c9ac56d6a9cd728ca73adc959c539bb"
+  },
+  {
+   "path": "data/suite/setups.json",
+   "bytes": 1299,
+   "sha256": "ae70bb2a1f77fe2562f6efe7daeba0d61c85d83157714edf26c0245df64b4981"
+  },
+  {
+   "path": "data/suite/tasks.json",
+   "bytes": 46144,
+   "sha256": "52a45f92574fea58ed51c513c2d2a76eeee920c4797cd5e439f1f0f0104766e8"
+  },
+  {
+   "path": "data/suite/version.json",
+   "bytes": 74,
+   "sha256": "c2ee3976d028f26baab9984392112385eba32e43fb9b0adea1e302412cf7f4e7"
   },
   {
    "path": "data/tables/attempts.csv",

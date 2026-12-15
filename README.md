@@ -23,12 +23,12 @@ GB10Bench is an open benchmark of what a correct AI answer costs in energy on on
 2. **Change one thing at a time.** The Compare page measures a single lever (precision, workflow, engine or model) on the tasks both sides ran, with every reading side by side.
 3. **See inside a goal.** Every goal opens to its attempts, the ten rails, the checks between readings and, for agents, the planning, execution and synthesis phases.
 4. **Check every number.** The Verify page recomputes the published results in your browser and checks every goal, attempt and reading for consistency.
-5. **Learn and explore with SQL.** Fifty tested lessons run in the browser on the same tables as the paper ([TUTORIAL.md](TUTORIAL.md)).
+5. **Reproduce the analysis with SQL.** Fifty tested lessons run in the browser on the same tables as the paper ([TUTORIAL.md](TUTORIAL.md)).
 
 ## Three findings
 
 1. An agent used 3.6 to 5.1 times as much chip energy per successful goal as a single call on the same tasks, while energy per output token stayed nearly the same.
-2. FP8 instead of bf16 cut chip energy per successful goal by 45% for Qwen3 4B agents without losing accuracy.
+2. FP8 instead of bf16 cut chip energy per successful goal by 46% for Qwen3 4B agents without losing accuracy.
 3. When the CPU side changes, a GPU only measurement can pick the opposite engine from the chip and board readings.
 
 All three are computed live on the site from the released data.
