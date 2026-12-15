@@ -20,8 +20,12 @@ def main() -> int:
     names = [r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type IN ('table','view') ORDER BY name")]
     for n in names:
         w = None; rows = 0
+        decl = {r[1]: (r[2] or "").upper() for r in con.execute(f'PRAGMA table_info("{n}")')}
         for chunk in pd.read_sql(f'SELECT * FROM "{n}"', con, chunksize=500_000):
             t = pa.Table.from_pandas(chunk, preserve_index=False)
+            # a column empty in this chunk has type null; use the declared type so later chunks fit
+            t = t.cast(pa.schema([pa.field(f.name, pa.string() if any(k in decl.get(f.name, "") for k in ("CHAR", "TEXT", "CLOB"))
+                                           else pa.float64()) if pa.types.is_null(f.type) else f for f in t.schema]))
             w = w or pq.ParquetWriter(out / f"{n}.parquet", t.schema, compression="zstd")
             w.write_table(t.cast(w.schema)); rows += len(chunk)
         if w: w.close()

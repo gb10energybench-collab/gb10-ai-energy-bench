@@ -348,7 +348,7 @@ async function data() {
 }
 
 // ---------- router
-const ROUTES = { home, leaderboard, row: a => rowView(decodeURIComponent(a)), compare, tasks, agents, goals, goal, trace, readings, trust, verify: () => runVerification(view(), { head, table, cards, sortable }), learn: () => learnView(view(), { head, table, sortable }), guide, data };
+const ROUTES = { home, leaderboard, goalenergy: goalEnergyView, row: a => rowView(decodeURIComponent(a)), compare, tasks, agents, goals, goal, trace, readings, trust, verify: () => runVerification(view(), { head, table, cards, sortable }), learn: () => learnView(view(), { head, table, sortable }), guide, data };
 async function route() {
   const [p, ...rest] = (location.hash.slice(1) || 'home').split('/');
   const arg = rest.join('/');
@@ -411,4 +411,50 @@ async function paperBoard() {
     sortable(document.getElementById('pout'));
   };
   document.getElementById('pm').oninput = draw; draw();
+}
+
+
+// ---------- Goal energy tab (GoalMeter task_energy_v1: the same numbers as each goal's report)
+let GOALE = null;
+async function goalData() {
+  if (!GOALE) { const r = await fetch('data/goal_energy.json'); if (!r.ok) throw new Error('goal_energy.json missing'); GOALE = await r.json(); }
+  return GOALE;
+}
+const GV = {
+  task: { label: 'Gross energy', note: 'Everything the SoC package drew over the task window (the GoalMeter task energy standard); board is DC input; DCGM is a second view of the GPU and is never added.',
+    cols: [['Package gross (J)', g => g.package.gross], ['Board gross (J)', g => g.wall.gross], ['DCGM GPU (J)', g => g.dcgm]],
+    cards: [['Package gross', g => g.package.gross], ['Board gross', g => g.wall.gross]] },
+  dynamic: { label: 'Dynamic', note: 'Dynamic is gross minus the idle energy measured for the same time. A part can be negative on a short attempt, when the idle estimate exceeds what the part drew.',
+    cols: [['Package idle (J)', g => g.package.idle], ['Package dynamic (J)', g => g.package.dynamic], ['Board dynamic (J)', g => g.wall.dynamic]],
+    cards: [['Package dynamic', g => g.package.dynamic], ['Board dynamic', g => g.wall.dynamic]] },
+  goal: { label: 'Attributed to the goal', note: "The agent's CPU energy is its share of busy CPU time times the dynamic CPU energy; the GPU's dynamic energy belongs to the model server, the only compute process on the GPU.",
+    cols: [['Agent CPU (J)', g => g.agent], ['Model server GPU (J)', g => g.server], ['Goal total (J)', g => g.agent + g.server]],
+    cards: [['Agent CPU', g => g.agent], ['Model server GPU', g => g.server]] },
+};
+async function goalEnergyView() {
+  view().innerHTML = head('Goal energy', 'What each goal cost, in the terms of its report', 'Every value sums all attempts of a goal and matches its GoalMeter report. Choose a configuration, a workflow and a view.') + '<div id="gE"><p class="status">Loading…</p></div>';
+  let D; try { D = await goalData(); } catch (e) { $('gE').innerHTML = '<p class="status">Goal energy not available.</p>'; return; }
+  const G = D.goals, cfgs = [...new Set(G.map(g => g.cfg))].sort();
+  $('gE').innerHTML = `<div class="controls"><label>Configuration<select id="gc">${cfgs.map(c => `<option>${esc(c)}</option>`).join('')}</select></label>
+    <label>Workflow<select id="gw"><option value="linear">Single call</option><option value="agentic">Agent</option></select></label>
+    <label>View<select id="gv">${Object.entries(GV).map(([k, v]) => `<option value="${k}"${k === 'goal' ? ' selected' : ''}>${esc(v.label)}</option>`).join('')}</select></label></div><div id="gout"></div>`;
+  const sum = (xs, f) => xs.reduce((a, g) => a + (f(g) ?? 0), 0);
+  const draw = () => {
+    const c = $('gc').value, w = $('gw').value, V = GV[$('gv').value];
+    const S = G.filter(g => g.cfg === c && g.workflow === w), J = S.filter(g => g.judged), ok = J.filter(g => g.correct).length;
+    const per = f => ok ? sum(J, f) / ok : null, tasks = [...new Set(S.map(g => g.task))].sort();
+    const neg = S.filter(g => g.attempts_negative_dynamic > 0).length;
+    $('gout').innerHTML =
+      cards([['Goals', S.length, `${tasks.length} tasks`], ['Correct / judged', `${ok} / ${J.length}`],
+        ...V.cards.map(([l, f]) => [l + ', per successful goal', fmt(per(f), f === GV.goal.cards[0][1] ? 1 : 0) + ' J', V.label])]) +
+      table(['Task', 'Goals', 'Correct / judged', ...V.cols.map(x => x[0]), 'Reports'], tasks.map(t => {
+        const T = S.filter(g => g.task === t), m = f => sum(T, f) / T.length, tj = T.filter(g => g.judged), tc = tj.filter(g => g.correct).length;
+        return [{ h: esc(t), v: t, left: true }, T.length, tj.length ? `${tc} / ${tj.length}` : 'no fixed check',
+          ...V.cols.map(([, f]) => ({ h: fmt(m(f), f === GV.goal.cols[0][1] ? 1 : 0), v: m(f) })),
+          { h: T.slice(0, 3).map(g => `<a href="reports/goal_${g.goal}.html" target="_blank" rel="noopener">${g.goal}</a>`).join(' '), v: T[0].goal }];
+      })) +
+      `<div class="note"><b>${esc(V.label)}.</b> ${esc(V.note)} Values are means per goal over all its attempts; cards are per successful goal, over judged goals.${$('gv').value === 'dynamic' ? ` In this configuration and workflow, ${neg} of ${S.length} goals have a negative dynamic part.` : ''} Open a report to see every model call, phase and law checked on that goal.</div>`;
+    sortable($('gout'));
+  };
+  ['gc', 'gw', 'gv'].forEach(id => $(id).oninput = draw); draw();
 }

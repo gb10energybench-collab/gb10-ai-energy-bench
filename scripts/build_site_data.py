@@ -144,6 +144,13 @@ def paper_leaderboard(inp):
         log("  leaderboard_paper.json not in the inputs: paper leaderboard not written")
         return
     (DATA / "leaderboard_paper.json").write_text(t)
+    try:
+        ge = inp.read("paper/generated/goal_energy.json")
+    except Exception:
+        ge = None
+    if ge:
+        (DATA / "goal_energy.json").write_text(ge)
+        log("  goal_energy.json: every goal in the terms of its GoalMeter report")
     log("  leaderboard_paper.json: the paper's Table V at every reading")
 
 

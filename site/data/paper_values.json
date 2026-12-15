@@ -301,6 +301,8 @@
  "rdEngBDcgm": "--",
  "rdEngBGpu": "--",
  "rdEngBJudged": "3",
+ "rdEngCpuDown": "34",
+ "rdEngGpuUp": "6",
  "rdPrecBoard": "-47",
  "rdPrecChip": "-46",
  "rdPrecCpu": "-38",

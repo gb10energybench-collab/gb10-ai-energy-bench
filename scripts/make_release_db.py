@@ -28,8 +28,13 @@ def where(t, s):
     """Rows of table t that belong to the frozen runs LO..HI; s is the schema prefix."""
     r = f"BETWEEN {LO} AND {HI}"
     if t in ("runs", "goal_attempt", "gpu_samples", "power_rail_samples", "run_boundary_reads",
-             "run_energy_parts", "llm_interactions", "thermal_samples"):
+             "run_energy_parts", "llm_interactions", "orchestration_events"):
         return f" WHERE run_id {r}"
+    if t == "energy_samples_v2":
+        return f" WHERE source_id = 2 AND run_id {r}"
+    if t == "energy_sample_domains":
+        return (f" WHERE domain_id IN (1, 5, 6, 7) AND sample_id IN "
+                f"(SELECT sample_id FROM {s}energy_samples_v2 WHERE source_id = 2 AND run_id {r})")
     if t == "goal_execution":
         return f" WHERE first_run_id {r}"
     if t == "experiments":

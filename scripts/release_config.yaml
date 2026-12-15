@@ -18,7 +18,9 @@ tables:
   energy_domains: "catalogue of every reading: name, meaning, unit"
   task_categories: "task id to category"
   llm_interactions: "one row per model call: tokens, timing (text columns removed)"
-  thermal_samples: "temperature samples per run"
+  energy_samples_v2: "firmware counter samples per run (source 2, the counters used by the paper)"
+  energy_sample_domains: "energy of each counter sample: package, CPU_P, CPU_E and GPU only"
+  orchestration_events: "agent phase boundaries (planning, execution, synthesis)"
 
 # Columns removed from every copied table when their name contains any of these words.
 scrub_name_words: [prompt, response, output_text, completion_text, content, message, answer,

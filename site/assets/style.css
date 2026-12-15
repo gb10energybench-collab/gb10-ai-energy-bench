@@ -123,3 +123,6 @@ textarea{width:100%;min-height:140px;font:13px/1.5 ui-monospace,Menlo,monospace}
 @media (max-width:900px){.hero,.grid2,.grid3,.lessons{grid-template-columns:1fr}.hero img.big{width:180px}nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}}
 
 @media (max-width:1380px){.brand small{display:none}nav a{padding:6px 7px;font-size:13px}}
+
+/* navigation groups: results, explore, measurement, reproduce */
+.navsep{display:inline-block;width:1px;height:1.1em;margin:0 .45em;vertical-align:middle;background:currentColor;opacity:.25}

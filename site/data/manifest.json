@@ -1,12 +1,17 @@
 {
  "release": "v1.0",
- "built_utc": "2026-12-15 11:55 UTC",
- "inputs_sha256": "aa86f5257f3784e56f97b36b0d1f5828b52c31f26523869e0a758f85d8b6c30a",
+ "built_utc": "2026-12-15 13:40 UTC",
+ "inputs_sha256": "b35427f156dc6d6f1ba0ad750fbdce6f0b428c0639b3fbdaf37c1dd7d74f3bd0",
  "files": [
   {
    "path": "data/details.json",
    "bytes": 1759423,
    "sha256": "ebc3c3fb82fc84897e1b79572e1743d6504e17d0fa92e5c4cbf4718824b8eb22"
+  },
+  {
+   "path": "data/goal_energy.json",
+   "bytes": 875137,
+   "sha256": "9e0e1d4c21c101283c1d344ca3c8f652db8f67fc94adbc3e9643767a29373f2e"
   },
   {
    "path": "data/goals.json",
@@ -25,8 +30,8 @@
   },
   {
    "path": "data/paper_values.json",
-   "bytes": 8029,
-   "sha256": "dea552c6df29aca62551c90d6f6e2035d89e592ce62f977a416acaf5f3332b2e"
+   "bytes": 8072,
+   "sha256": "15bc7675be6dc79f914dc32ed20e21def8bbf47623a5ae20b3f6ea5d11e67073"
   },
   {
    "path": "data/suite/harness.json",
