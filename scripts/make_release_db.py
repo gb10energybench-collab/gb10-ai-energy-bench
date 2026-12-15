@@ -20,6 +20,23 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = yaml.safe_load((ROOT / "scripts" / "release_config.yaml").read_text())
 import os
 CFG["store"] = os.environ.get("BENCH_STORE", CFG["store"])
+CFG["out_db"] = os.environ.get("BENCH_OUT", CFG["out_db"])
+LO, HI = (int(x) for x in os.environ.get("BENCH_RUNS", "140,2015").split(","))
+
+
+def where(t, s):
+    """Rows of table t that belong to the frozen runs LO..HI; s is the schema prefix."""
+    r = f"BETWEEN {LO} AND {HI}"
+    if t in ("runs", "goal_attempt", "gpu_samples", "power_rail_samples", "run_boundary_reads",
+             "run_energy_parts", "llm_interactions", "thermal_samples"):
+        return f" WHERE run_id {r}"
+    if t == "goal_execution":
+        return f" WHERE first_run_id {r}"
+    if t == "experiments":
+        return f" WHERE exp_id IN (SELECT exp_id FROM {s}runs WHERE run_id {r})"
+    if t in ("idle_baselines", "idle_baseline_domains"):
+        return f" WHERE baseline_id IN (SELECT baseline_id FROM {s}runs WHERE run_id {r})"
+    return ""
 
 
 def columns(con, schema, table):
@@ -139,6 +156,7 @@ def main() -> int:
     a = ap.parse_args()
     src = sqlite3.connect(f"file:{CFG['store']}?mode=ro", uri=True)
     have = {r[0] for r in src.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    print(f"== runs {LO} to {HI} only; output {CFG['out_db']}")
     print("== tables copied")
     plan = {}
     for t, why in CFG["tables"].items():
@@ -148,7 +166,7 @@ def main() -> int:
         cols = columns(src, "main", t)
         kept = [c for c, t in cols if keep(c, t)]
         dropped = [c for c, t in cols if not keep(c, t)]
-        n = src.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+        n = src.execute(f"SELECT COUNT(*) FROM {t}{where(t, '')}").fetchone()[0]
         plan[t] = kept
         print(f"  {t}: {n} rows; keep {len(kept)} columns; drop {dropped or 'none'}")
     print("== tables left out:", ", ".join(sorted(have - set(plan))))
@@ -163,7 +181,7 @@ def main() -> int:
     con.execute(f"ATTACH DATABASE 'file:{CFG['store']}?mode=ro' AS src")
     for t, kept in plan.items():
         cols = ", ".join(f'"{c}"' for c in kept)
-        con.execute(f'CREATE TABLE "{t}" AS SELECT {cols} FROM src."{t}"')
+        con.execute(f'CREATE TABLE "{t}" AS SELECT {cols} FROM src."{t}"{where(t, "src.")}')
         if "run_id" in kept:
             con.execute(f'CREATE INDEX "ix_{t}_run" ON "{t}"(run_id)')
         print(f"  copied {t}")
@@ -178,6 +196,7 @@ def main() -> int:
     con.execute("CREATE TABLE release_info(key TEXT, value TEXT)")
     con.executemany("INSERT INTO release_info VALUES (?,?)", [
         ("built_from", "measurement store, read only"),
+        ("runs", f"{LO} to {HI}, the frozen paper release"),
         ("scrubbed", "text, path, host, serial and json columns removed; task ids kept"),
         ("units", "_uj microjoules, _j joules, _ns nanoseconds, _mw milliwatts")])
     con.commit()

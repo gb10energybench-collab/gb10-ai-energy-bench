@@ -1,7 +1,7 @@
 {
  "release": "v1.0",
- "built_utc": "2026-12-15 10:51 UTC",
- "inputs_sha256": "4756402834d0b2b63f76de42094eb04d2344ee7d7c7492f968bf7613a9dfed08",
+ "built_utc": "2026-12-15 11:55 UTC",
+ "inputs_sha256": "aa86f5257f3784e56f97b36b0d1f5828b52c31f26523869e0a758f85d8b6c30a",
  "files": [
   {
    "path": "data/details.json",
@@ -25,8 +25,8 @@
   },
   {
    "path": "data/paper_values.json",
-   "bytes": 7946,
-   "sha256": "48d24ae98daa21292408f0cac6cc0f6f2810ed83d45510c0ab56c43e2d81f9e1"
+   "bytes": 8029,
+   "sha256": "dea552c6df29aca62551c90d6f6e2035d89e592ce62f977a416acaf5f3332b2e"
   },
   {
    "path": "data/suite/harness.json",
