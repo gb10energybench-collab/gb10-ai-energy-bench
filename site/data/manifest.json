@@ -1,7 +1,7 @@
 {
  "release": "v1.0",
- "built_utc": "2026-12-15 13:40 UTC",
- "inputs_sha256": "b35427f156dc6d6f1ba0ad750fbdce6f0b428c0639b3fbdaf37c1dd7d74f3bd0",
+ "built_utc": "2026-12-15 22:55 UTC",
+ "inputs_sha256": "197edf86f2865489ca70c1436e0427e17a57f3cbd19312043acbec3c45d2acf8",
  "files": [
   {
    "path": "data/details.json",
@@ -10,8 +10,8 @@
   },
   {
    "path": "data/goal_energy.json",
-   "bytes": 875137,
-   "sha256": "9e0e1d4c21c101283c1d344ca3c8f652db8f67fc94adbc3e9643767a29373f2e"
+   "bytes": 910228,
+   "sha256": "9dd7c404743355144c6f01de72f1126a4aa774377029ba475a0fb2905f6bedb4"
   },
   {
    "path": "data/goals.json",
