@@ -1,7 +1,7 @@
 {
  "release": "v1.0",
- "built_utc": "2026-12-15 22:55 UTC",
- "inputs_sha256": "197edf86f2865489ca70c1436e0427e17a57f3cbd19312043acbec3c45d2acf8",
+ "built_utc": "2026-12-16 03:00 UTC",
+ "inputs_sha256": null,
  "files": [
   {
    "path": "data/details.json",
@@ -30,8 +30,8 @@
   },
   {
    "path": "data/paper_values.json",
-   "bytes": 8072,
-   "sha256": "15bc7675be6dc79f914dc32ed20e21def8bbf47623a5ae20b3f6ea5d11e67073"
+   "bytes": 8207,
+   "sha256": "14aa1d3d1bb91d202d5c00882a34da528722b517cb4028b8da2af8a61f248d13"
   },
   {
    "path": "data/suite/harness.json",
