@@ -43,10 +43,12 @@ function home() {
   const r = H.wf.map(w => w.ratio), tok = H.wf.map(w => 100 * Math.abs(w.aJpt / w.sJpt - 1));
   const e = H.eng, flip = Math.sign(e.gpu.change) !== Math.sign(e.chip.change);
   const nTasks = tasksOf(S.campaign).size, nCfg = group(S.campaign, cfgName).size;
+  fetch('data/dataset_counts.json').then(r => r.json()).then(c => { const el = document.getElementById('dscount'); if (el) el.innerHTML = `The <a href="https://huggingface.co/datasets/gb10energybench-collab/gb10bench">dataset</a> (release ${c.release}) holds ${fmt(c.raw_samples)} raw samples: ${fmt(c.energy_samples)} firmware counter, ${fmt(c.rail_samples)} rail and ${fmt(c.gpu_samples)} DCGM samples.`; }).catch(() => {});
   view().innerHTML = `<section class="hero"><div>${head('Open benchmark · one NVIDIA GB10 · fifteen readings', 'What does a <span class="grad">correct AI answer</span> cost in energy?', 'GB10Bench measures every goal an AI system was given on one NVIDIA GB10 machine, with fifteen energy readings per attempt, and charges failed attempts and wrong answers to the goals that succeeded. Compare models, precisions, serving engines and workflows, then check every number yourself.')}
     <div class="controls"><a href="#leaderboard"><button class="primary">Open the leaderboard</button></a><a href="#verify"><button>Verify the data</button></a><a href="#learn"><button>Reproduce the analysis in SQL</button></a></div></div>
     <div><img class="big" src="assets/logo.svg" alt="GB10Bench logo: a chip with an energy bolt, in orbit, with a goal flag"></div></section>
     ${cards([['Campaign goals', fmt(S.campaign.length)], ['Configurations', nCfg, 'models × precisions × engines'], ['Tasks', nTasks], ['Readings per attempt', '15', 'counters, rails and DCGM'], ['Workflows', '2', 'single call and agent']])}
+    <p class="note" id="dscount"></p>
     <h2>Three findings, computed live from the data</h2>
     <div class="grid3">
       <div class="panel finding"><div class="eyebrow">Workflow</div><div class="big grad">${fmt(Math.min(...r), 1)}–${fmt(Math.max(...r), 1)}×</div><p>An agent used this much more chip energy per successful goal than a single call, across ${H.wf.length} configurations. Energy per output token differed by at most ${fmt(Math.max(...tok), 0)}%: agents cost more because they write more, not because each token costs more.</p><a href="#compare/workflow">See the comparison →</a></div>
