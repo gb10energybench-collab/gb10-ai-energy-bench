@@ -1,0 +1,9 @@
+{
+ "release": "v1.0",
+ "goals": 1689,
+ "attempts": 1752,
+ "energy_samples": 1790647,
+ "rail_samples": 17949970,
+ "gpu_samples": 1875482,
+ "raw_samples": 21616099
+}

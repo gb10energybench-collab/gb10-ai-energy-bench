@@ -62,7 +62,7 @@ Then open http://localhost:8000. The SQL playground and the space background loa
 
 ## Data
 
-The site's data covers 1,689 goals and 1,752 attempts: the eight campaign configurations (seven on vLLM, one on SGLang), the timeout experiment, the pilot and a later rerun. Excluded goals stay in the data with their reason. Prompts, model answers, paths and host names are not included. The full database (SQLite and Parquet, with raw samples) is published as a versioned dataset.
+The site's data covers 1,689 goals and 1,752 attempts: the eight campaign configurations (seven on vLLM, one on SGLang), the timeout experiment, the pilot and a later rerun. Excluded goals stay in the data with their reason. Prompts, model answers, paths and host names are not included. The full database (SQLite and Parquet, with raw samples) is published as a versioned dataset. The dataset holds 21,616,099 raw samples (1,790,647 energy, 17,949,970 rail and 1,875,482 GPU samples).
 
 ## Licences
 
