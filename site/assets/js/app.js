@@ -438,25 +438,31 @@ async function goalEnergyView() {
   $('gE').innerHTML = `<div class="controls"><label>Configuration<select id="gc">${cfgs.map(c => `<option>${esc(c)}</option>`).join('')}</select></label>
     <label>Workflow<select id="gw"><option value="linear">Single call</option><option value="agentic">Agent</option></select></label>
     <label>View<select id="gv">${Object.entries(GV).map(([k, v]) => `<option value="${k}"${k === 'goal' ? ' selected' : ''}>${esc(v.label)}</option>`).join('')}</select></label>
-    <label>Group by<select id="gg"><option value="task">Task</option><option value="category">Category</option></select></label></div><div id="gout"></div>`;
+    <label>Group by<select id="gg"><option value="task">Task</option><option value="category">Category</option></select></label>
+    <label>Metric<select id="gm"><option value="epsg" selected>EpSG: per successful goal</option><option value="epcg">EpCG: per completed goal</option><option value="epg">EpG: per submitted goal</option></select></label></div><div id="gout"></div>`;
   const sum = (xs, f) => xs.reduce((a, g) => a + (f(g) ?? 0), 0);
   const draw = () => {
     const c = $('gc').value, w = $('gw').value, V = GV[$('gv').value];
     const S = G.filter(g => g.cfg === c && g.workflow === w), J = S.filter(g => g.judged), ok = J.filter(g => g.correct).length;
     const byCat = $('gg').value === 'category', by = g => byCat ? (g.category || 'uncategorised') : g.task;
     const per = f => ok ? sum(J, f) / ok : null, tasks = [...new Set(S.map(by))].sort();
+    const M = $('gm').value, MLABEL = { epg: 'per submitted goal', epcg: 'per completed goal', epsg: 'per successful goal' };
+    const metricOf = (X, f) => {
+      if (M === 'epg') return X.length ? sum(X, f) / X.length : null;
+      if (M === 'epcg') { const c = X.filter(g => g.completed).length; return c ? sum(X, f) / c : null; }
+      const j = X.filter(g => g.judged), k = j.filter(g => g.correct).length; return k ? sum(j, f) / k : null; };
     const neg = S.filter(g => g.attempts_negative_dynamic > 0).length;
     $('gout').innerHTML =
       cards([['Goals', S.length, `${tasks.length} ${byCat ? 'categories' : 'tasks'}`], ['Correct / judged', `${ok} / ${J.length}`],
-        ...V.cards.map(([l, f]) => [l + ', per successful goal', fmt(per(f), f === GV.goal.cards[0][1] ? 1 : 0) + ' J', V.label])]) +
+        ...V.cards.map(([l, f]) => [l + ', ' + MLABEL[M], fmt(metricOf(S, f), f === GV.goal.cards[0][1] ? 1 : 0) + ' J', V.label])]) +
       table([byCat ? 'Category' : 'Task', 'Goals', 'Correct / judged', ...V.cols.map(x => x[0]), 'Reports'], tasks.map(t => {
-        const T = S.filter(g => by(g) === t), m = f => sum(T, f) / T.length, tj = T.filter(g => g.judged), tc = tj.filter(g => g.correct).length;
+        const T = S.filter(g => by(g) === t), m = f => metricOf(T, f), tj = T.filter(g => g.judged), tc = tj.filter(g => g.correct).length;
         return [{ h: esc(t), v: t, left: true }, T.length, tj.length ? `${tc} / ${tj.length}` : 'no fixed check',
           ...V.cols.map(([, f]) => ({ h: fmt(m(f), f === GV.goal.cols[0][1] ? 1 : 0), v: m(f) })),
           { h: T.slice(0, 3).map(g => `<a href="reports/goal_${g.goal}.html" target="_blank" rel="noopener">${g.goal}</a>`).join(' '), v: T[0].goal }];
       })) +
-      `<div class="note"><b>${esc(V.label)}.</b> ${esc(V.note)} Values are means per goal over all its attempts; cards are per successful goal, over judged goals.${$('gv').value === 'dynamic' ? ` In this configuration and workflow, ${neg} of ${S.length} goals have a negative dynamic part.` : ''} Open a report to see every model call, phase and law checked on that goal.</div>`;
+      `<div class="note"><b>${esc(V.label)}.</b> ${esc(V.note)} Every goal counts all its attempts. EpG divides by submitted goals, EpCG by completed goals, and EpSG by correct answers over judged goals; a dash marks EpSG where a task has no fixed check or no correct answer.${$('gv').value === 'dynamic' ? ` In this configuration and workflow, ${neg} of ${S.length} goals have a negative dynamic part.` : ''} Open a report to see every model call, phase and law checked on that goal.</div>`;
     sortable($('gout'));
   };
-  ['gc', 'gw', 'gv', 'gg'].forEach(id => $(id).oninput = draw); draw();
+  ['gc', 'gw', 'gv', 'gg', 'gm'].forEach(id => $(id).oninput = draw); draw();
 }
